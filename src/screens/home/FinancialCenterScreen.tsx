@@ -420,13 +420,6 @@ const FinancialCenterScreen = ({ navigation, route }: Props) => {
             <HeartPulse size={23} color={Colors.white} />
           </View>
           <Text style={styles.heroLabel}>Có thể chi hôm nay</Text>
-          <Text style={styles.heroText}>
-            Dữ liệu trên máy cập nhật{' '}
-            {Number.isFinite(Date.parse(cache.updatedAt))
-              ? new Date(cache.updatedAt).toLocaleString('vi-VN')
-              : 'không rõ thời điểm'}
-            . Có thể thiếu giao dịch chưa tải hoặc chưa đồng bộ.
-          </Text>
           {(!Number.isFinite(Date.parse(cache.updatedAt)) ||
             Date.now() - Date.parse(cache.updatedAt) > 24 * 60 * 60 * 1000) && (
             <Text accessibilityRole="alert" style={styles.heroWarning}>

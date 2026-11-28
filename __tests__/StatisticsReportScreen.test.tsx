@@ -72,7 +72,7 @@ afterEach(async () => {
   await act(async () => renderer.unmount());
   jest.restoreAllMocks();
 });
-it('shows cached statistics provenance offline and suppresses false zero when cache is absent', async () => {
+it('uses cached statistics offline without technical captions and suppresses false zero when cache is absent', async () => {
   await act(async () => renderer.unmount());
   service.get.mockClear();
   mockOffline = true;
@@ -85,7 +85,7 @@ it('shows cached statistics provenance offline and suppresses false zero when ca
       <StatisticsScreen navigation={{ goBack: jest.fn() } as never} route={{ params: {} } as never} />,
     );
   });
-  expect(JSON.stringify(renderer.toJSON())).toContain('Thống kê từ 1 giao dịch đã tải trên máy');
+  expect(JSON.stringify(renderer.toJSON())).not.toContain('giao dịch đã tải trên máy');
   expect(service.get).not.toHaveBeenCalled();
   await act(async () => renderer.unmount());
   jest.mocked(dashboardCache.read).mockResolvedValueOnce(null);

@@ -158,7 +158,7 @@ it('loads saved categories without calling the API during an offline session', a
       .some(node =>
         String(node.props.children).includes('Dữ liệu danh mục trên máy'),
       ),
-  ).toBe(true);
+  ).toBe(false);
 });
 
 it('opens category editor while offline for Premium users', async () => {

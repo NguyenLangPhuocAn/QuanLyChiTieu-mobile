@@ -487,14 +487,6 @@ const WalletsScreen = ({ navigation, route }: Props) => {
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        {cachedAt ? (
-          <Text style={styles.cacheNotice}>
-            Dữ liệu ví trên máy · thay đổi chờ đồng bộ · cập nhật{' '}
-            {Number.isFinite(Date.parse(cachedAt))
-              ? new Date(cachedAt).toLocaleString('vi-VN')
-              : 'trước đó'}
-          </Text>
-        ) : null}
         <View style={styles.summaryCard}>
           <Text style={styles.summaryLabel}>Tổng số dư ví</Text>
           <Text style={styles.summaryBalance}>

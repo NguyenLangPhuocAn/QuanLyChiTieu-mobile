@@ -570,14 +570,6 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
       ) : null}
 
       <ScrollView contentContainerStyle={styles.content}>
-        {cachedAt ? (
-          <Text style={styles.cacheNotice}>
-            Dữ liệu danh mục trên máy · cập nhật{' '}
-            {Number.isFinite(Date.parse(cachedAt))
-              ? new Date(cachedAt).toLocaleString('vi-VN')
-              : 'trước đó'}
-          </Text>
-        ) : null}
         {isLoading ? (
           <View style={styles.loadingBlock}>
             <ActivityIndicator color={Colors.primary} />

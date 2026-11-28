@@ -1111,18 +1111,6 @@ const HistoryScreen = ({
           </View>
         </View>
 
-        {cachedView ? (
-          <Text style={styles.offlineNotice}>
-            Dữ liệu trên máy · {cachedView.count} giao dịch đã tải. Thay đổi khi
-            mất mạng sẽ chờ bạn chọn đồng bộ.
-          </Text>
-        ) : null}
-        {offlineChanges.length ? (
-          <Text style={styles.offlineNotice}>
-            {offlineChanges.length} giao dịch sửa/xóa trên máy đang chờ. Tổng
-            thu/chi bên dưới vẫn theo dữ liệu máy chủ.
-          </Text>
-        ) : null}
 
         {!loadError && !cachedView ? (
           <View style={styles.summaryRow}>

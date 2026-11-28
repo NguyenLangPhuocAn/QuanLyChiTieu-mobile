@@ -578,14 +578,6 @@ const TransactionSearchScreen = ({ navigation, route }: Props) => {
           />
         </View>
 
-        {cachedView ? (
-          <Text style={styles.cacheNotice}>
-            Đang tìm trong {cachedView.loadedCount} giao dịch đã tải trên máy · cập nhật{' '}
-            {Number.isFinite(Date.parse(cachedView.updatedAt))
-              ? new Date(cachedView.updatedAt).toLocaleString('vi-VN')
-              : 'trước đó'}. Kết quả có thể thiếu giao dịch chưa tải.
-          </Text>
-        ) : null}
 
         <View style={styles.summaryGrid}>
           <View
