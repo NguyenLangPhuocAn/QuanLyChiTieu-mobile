@@ -95,7 +95,7 @@ it('shows only the cached rows when the network drops, then replaces them after 
       meta: { page: 1, limit: 10, total: 1, totalPages: 1 },
     });
   await open();
-  expect(visibleCopy()).toContain('Dữ liệu trên máy');
+  expect(visibleCopy()).not.toContain('Dữ liệu trên máy');
   expect(visibleCopy()).toContain('Thanh toán hóa đơn QA');
   expect(
     renderer!.root.findByProps({ accessibilityLabel: 'Sửa giao dịch 8' }).props
