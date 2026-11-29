@@ -938,7 +938,7 @@ const FinancialCenterScreen = ({ navigation, route }: Props) => {
             <View style={styles.sectionCopy}>
               <Text style={styles.sectionTitle}>Tìm bằng câu tự nhiên</Text>
               <Text style={styles.sectionMeta}>
-                Xử lý trên máy và cho xem bộ lọc trước khi mở kết quả
+                Gõ câu như "ăn uống tháng này" để tìm nhanh
               </Text>
             </View>
           </View>

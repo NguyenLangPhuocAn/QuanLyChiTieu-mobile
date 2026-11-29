@@ -634,7 +634,7 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
                 disabled={saving}
                 onPress={saveMetadata}
                 accessibilityRole="button"
-                accessibilityLabel="Lưu thông tin vay nợ trên máy"
+                accessibilityLabel="Lưu thông tin vay nợ"
               >
                 <Text style={styles.primaryText}>
                   {saving ? 'Đang lưu...' : 'Lưu'}

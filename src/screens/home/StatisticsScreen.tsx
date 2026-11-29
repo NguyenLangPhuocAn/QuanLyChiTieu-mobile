@@ -1496,7 +1496,7 @@ const StatisticsScreen = ({ navigation, route }: Props) => {
         ) {
           Alert.alert(
             'Chưa gửi báo cáo',
-            'Máy chủ chưa xác nhận gửi email. Bạn có thể tải Excel về máy.',
+            'Chưa gửi được email. Bạn có thể tải Excel về máy.',
           );
           return;
         }
