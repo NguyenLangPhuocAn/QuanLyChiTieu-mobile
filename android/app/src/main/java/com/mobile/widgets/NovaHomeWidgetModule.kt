@@ -9,6 +9,7 @@ import android.net.NetworkCapabilities
 import android.os.Build
 import com.facebook.react.bridge.*
 import com.facebook.react.modules.core.DeviceEventManagerModule
+import com.facebook.react.modules.network.OkHttpClientProvider
 import org.json.JSONObject
 import org.json.JSONArray
 import android.net.Uri
@@ -20,7 +21,21 @@ class NovaHomeWidgetModule(private val context: ReactApplicationContext) : React
   private val connectivity = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
   private var registered = false
   private var renderedForProcess = false
+  // Khi mạng đổi (tắt/bật Wi-Fi, chuyển 4G), các kết nối HTTP giữ sẵn vẫn gắn
+  // với mạng cũ nên yêu cầu đầu tiên bị treo tới hết thời gian chờ. Đóng chúng
+  // để yêu cầu sau mở kết nối mới trên mạng hiện tại.
+  private var lastNetwork: Network? = null
+  private fun resetHttpConnections() {
+    try { OkHttpClientProvider.getOkHttpClient().connectionPool.evictAll() } catch (_: Throwable) { }
+  }
   private val callback = object : ConnectivityManager.NetworkCallback() {
+    override fun onAvailable(network: Network) {
+      if (network != lastNetwork) { lastNetwork = network; resetHttpConnections() }
+    }
+    override fun onLost(network: Network) {
+      if (network == lastNetwork) lastNetwork = null
+      resetHttpConnections()
+    }
     override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
       if (capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) && context.hasActiveReactInstance())
         context.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter::class.java).emit("NovaNetworkAvailable", null)
