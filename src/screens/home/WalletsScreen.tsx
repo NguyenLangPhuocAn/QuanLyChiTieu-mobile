@@ -337,7 +337,7 @@ const WalletsScreen = ({ navigation, route }: Props) => {
                     setIsWalletModalVisible(false);
                     Alert.alert(
                       'Đã lưu',
-                      'Chưa xác nhận máy chủ đã nhận. Thay đổi sẽ được đối chiếu khi có mạng lại.',
+                      'Sẽ đồng bộ khi có mạng.',
                     );
                     return;
                   }
@@ -361,7 +361,7 @@ const WalletsScreen = ({ navigation, route }: Props) => {
                     setIsWalletModalVisible(false);
                     Alert.alert(
                       'Đã lưu',
-                      'Chưa xác nhận máy chủ đã nhận. Ví sẽ được đối chiếu khi có mạng lại.',
+                      'Sẽ đồng bộ khi có mạng.',
                     );
                     return;
                   }

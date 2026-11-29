@@ -432,20 +432,6 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
         </View>
       </View>
       <ScrollView contentContainerStyle={styles.content}>
-        {cachedAt ? (
-          <View style={styles.cacheNotice}>
-            <Text style={styles.cacheNoticeTitle}>
-              Dữ liệu đã lưu · {new Date(cachedAt).toLocaleString('vi-VN')}
-            </Text>
-            <Text style={styles.cacheNoticeText}>
-              Số còn lại và lịch sử có thể đã thay đổi. Kết nối mạng để ghi hoặc
-              xóa thanh toán.
-            </Text>
-            <TouchableOpacity accessibilityRole="button" onPress={load}>
-              <Text style={styles.cacheRefresh}>Cập nhật dữ liệu</Text>
-            </TouchableOpacity>
-          </View>
-        ) : null}
         {loadError ? (
           <TouchableOpacity
             accessibilityRole="button"
@@ -484,7 +470,7 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
             </Text>
           ) : null}
           {pendingChange ? (
-            <Text style={styles.heroMeta}>Chờ đối chiếu</Text>
+            <Text style={styles.heroMeta}>Chờ đồng bộ</Text>
           ) : null}
         </View>
         <View style={styles.progressCard}>

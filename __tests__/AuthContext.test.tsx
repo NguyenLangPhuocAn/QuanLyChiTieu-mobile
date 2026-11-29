@@ -148,7 +148,7 @@ it('keeps a stored session during a server outage and restores it on retry', asy
       </AuthProvider>,
     );
   });
-  expect(current.sessionRestoreError).toContain('Chưa kết nối');
+  expect(current.sessionRestoreError).toContain('Không kết nối được');
   expect(current.user).toBeNull();
   expect(await AsyncStorage.getItem('quan_ly_chi_tieu_auth_session')).toBe(
     stored,

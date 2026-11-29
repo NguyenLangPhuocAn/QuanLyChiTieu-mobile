@@ -189,10 +189,10 @@ it('network/old-server failure cannot report deletion and retry can verify uncha
     .mocked(transactionsService.getLinkedPayments)
     .mockRejectedValueOnce(new Error('404'));
   await mount();
-  expect(output()).toContain('Không kết luận giao dịch đã xóa');
+  expect(output()).toContain('Chưa kiểm tra được');
   await act(async () => press('Thử lại'));
   expect(output()).toContain('Đã trả');
-  expect(output()).not.toContain('Không kết luận giao dịch đã xóa');
+  expect(output()).not.toContain('Chưa kiểm tra được');
 });
 it('account changes discard obsolete confirmation callbacks', async () => {
   jest

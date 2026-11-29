@@ -249,24 +249,6 @@ const LoanDebtsScreen = ({ navigation }: Props) => {
         </TouchableOpacity>
       </View>
       <ScrollView contentContainerStyle={styles.content}>
-        {cachedAt ? (
-          <View style={styles.cacheNotice}>
-            <Text style={styles.cacheNoticeTitle}>
-              Vay/Nợ đã lưu · {new Date(cachedAt).toLocaleString('vi-VN')}
-            </Text>
-            <Text style={styles.cacheNoticeText}>
-              Số còn lại và trạng thái có thể đã thay đổi. Bạn có thể sửa tên
-              người, ngày hẹn và ghi chú; kết nối mạng để đối chiếu hoặc ghi
-              thanh toán.
-            </Text>
-            <TouchableOpacity
-              accessibilityRole="button"
-              onPress={() => load(true)}
-            >
-              <Text style={styles.cacheRefresh}>Cập nhật dữ liệu</Text>
-            </TouchableOpacity>
-          </View>
-        ) : null}
         {pendingCreates.length > 0 ? (
           <View>
             <Text

@@ -176,12 +176,6 @@ const BudgetDetailScreen = ({ navigation, route }: Props) => {
             />
           }
         >
-          {cachedAt ? (
-            <View style={styles.cacheNotice}>
-              <Text style={styles.cacheNoticeTitle}>Dữ liệu đã lưu · {new Date(cachedAt).toLocaleString('vi-VN')}</Text>
-              <Text style={styles.cacheNoticeText}>Số đã chi, dự báo và số còn lại có thể đã thay đổi. Danh sách giao dịch cần kết nối mạng.</Text>
-            </View>
-          ) : null}
           <View style={styles.heroCard}>
             <Text style={styles.heroName}>{budget.name}</Text>
             <Text style={styles.heroMeta}>
