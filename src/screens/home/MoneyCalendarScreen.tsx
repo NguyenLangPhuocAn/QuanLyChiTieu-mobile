@@ -256,8 +256,7 @@ export default function MoneyCalendarScreen({ navigation }: Props) {
         keyboardShouldPersistTaps="handled"
       >
         <Text style={s.muted}>
-          30 ngày tới · {currency}. Dự kiến từ số dư đã tải và các lịch bạn đã
-          xác nhận.
+          30 ngày tới · {currency}
         </Text>
         {loading && <ActivityIndicator color="#FF8800" />}
         {!!(error || calculated.error) && (
