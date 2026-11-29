@@ -56,7 +56,7 @@ const describe = (item: TransactionSnapshot | null | undefined) =>
       ).toLocaleString('vi-VN')} · ${item.date}${
         item.note ? ` · ${item.note}` : ''
       }`
-    : 'Không còn trên máy chủ';
+    : 'Đã bị xóa';
 
 
 function SelectableRow({
@@ -171,7 +171,7 @@ export default function OfflineSyncReviewModal({
         <View style={styles.sheet}>
           <Text style={styles.title}>{`${total} thay đổi chưa đồng bộ`}</Text>
           <Text style={styles.description}>
-            So với lần kết nối trước: {summary}. Chọn bản bạn muốn giữ. Mở chi tiết để chọn từng mục; mục không chọn sẽ bị xóa khỏi điện thoại.
+            Trong lúc mất mạng bạn đã thay đổi: {summary}. Mở chi tiết nếu muốn chọn từng mục.
           </Text>
           {needsReview ? (
             <Text style={styles.warning}>
@@ -222,11 +222,11 @@ export default function OfflineSyncReviewModal({
                   >
                     <Text style={styles.rowTitle}>Sửa mục tiêu tiết kiệm</Text>
                     <Text style={styles.local}>
-                      Trên máy: {item.payload.name} ·{' '}
+                      Thay đổi mới: {item.payload.name} ·{' '}
                       {Number(item.payload.target_amount).toLocaleString('vi-VN')}
                     </Text>
                     <Text style={styles.remote}>
-                      Máy chủ:{' '}
+                      Hiện tại:{' '}
                       {review.remoteSavingsGoals?.[item.id]
                         ? `${review.remoteSavingsGoals[item.id]?.name} · ${Number(
                             review.remoteSavingsGoals[item.id]?.target_amount,
@@ -235,7 +235,7 @@ export default function OfflineSyncReviewModal({
                     </Text>
                     {item.status === 'NEEDS_REVIEW' ? (
                       <Text style={styles.warning}>
-                        {item.lastError || 'Cần kiểm tra xung đột.'}
+                        {item.lastError || 'Đã có thay đổi khác, cần xem lại.'}
                       </Text>
                     ) : null}
                   </SelectableRow>
@@ -248,11 +248,11 @@ export default function OfflineSyncReviewModal({
                   >
                     <Text style={styles.rowTitle}>Sửa thông tin Vay/Nợ</Text>
                     <Text style={styles.local}>
-                      Trên máy: {item.payload.person_name} ·{' '}
+                      Thay đổi mới: {item.payload.person_name} ·{' '}
                       {item.payload.due_date?.slice(0, 10) ?? 'Chưa hẹn ngày'}
                     </Text>
                     <Text style={styles.remote}>
-                      Máy chủ:{' '}
+                      Hiện tại:{' '}
                       {review.remoteLoanDebts?.[item.id]
                         ? `${review.remoteLoanDebts[item.id]?.person_name} · ${
                             review.remoteLoanDebts[item.id]?.due_date?.slice(
@@ -264,7 +264,7 @@ export default function OfflineSyncReviewModal({
                     </Text>
                     {item.status === 'NEEDS_REVIEW' ? (
                       <Text style={styles.warning}>
-                        {item.lastError || 'Cần kiểm tra xung đột.'}
+                        {item.lastError || 'Đã có thay đổi khác, cần xem lại.'}
                       </Text>
                     ) : null}
                   </SelectableRow>
@@ -277,7 +277,7 @@ export default function OfflineSyncReviewModal({
                   >
                     <Text style={styles.rowTitle}>Vay/Nợ mới</Text>
                     <Text style={styles.local}>
-                      Trên máy:{' '}
+                      Thay đổi mới:{' '}
                       {item.payload.type === 'BORROWED' ? 'Vay từ' : 'Cho vay'}{' '}
                       {item.payload.person_name} ·{' '}
                       {Number(item.payload.principal_amount).toLocaleString(
@@ -289,7 +289,7 @@ export default function OfflineSyncReviewModal({
                       Ví đã chọn: {item.wallet.name}
                     </Text>
                     <Text style={styles.remote}>
-                      Máy chủ:{' '}
+                      Hiện tại:{' '}
                       {review.remoteLoanWallets?.[item.wallet.id]
                         ? `Ví ${
                             review.remoteLoanWallets[item.wallet.id]?.name
@@ -330,7 +330,7 @@ export default function OfflineSyncReviewModal({
                         : 'Xóa ngân sách'}
                     </Text>
                     <Text style={styles.local}>
-                      Trên máy:{' '}
+                      Thay đổi mới:{' '}
                       {item.action === 'DELETE'
                         ? item.base?.name
                         : item.payload?.name}
@@ -342,9 +342,9 @@ export default function OfflineSyncReviewModal({
                       ).toLocaleString('vi-VN')}
                     </Text>
                     <Text style={styles.remote}>
-                      Máy chủ:{' '}
+                      Hiện tại:{' '}
                       {item.action === 'CREATE'
-                        ? 'Chưa xác định đã nhận'
+                        ? 'Đang chờ xác nhận'
                         : review.remoteBudgets?.[item.id]
                         ? `${review.remoteBudgets[item.id]?.name} · ${Number(
                             review.remoteBudgets[item.id]?.limit_amount,
@@ -353,7 +353,7 @@ export default function OfflineSyncReviewModal({
                     </Text>
                     {item.status === 'NEEDS_REVIEW' ? (
                       <Text style={styles.warning}>
-                        {item.lastError || 'Cần kiểm tra xung đột.'}
+                        {item.lastError || 'Đã có thay đổi khác, cần xem lại.'}
                       </Text>
                     ) : null}
                   </SelectableRow>
@@ -372,7 +372,7 @@ export default function OfflineSyncReviewModal({
                         : 'Xóa ví'}
                     </Text>
                     <Text style={styles.local}>
-                      Trên máy:{' '}
+                      Thay đổi mới:{' '}
                       {item.action === 'DELETE'
                         ? item.base?.name
                         : item.payload?.name}{' '}
@@ -382,9 +382,9 @@ export default function OfflineSyncReviewModal({
                         : item.payload?.currency}
                     </Text>
                     <Text style={styles.remote}>
-                      Máy chủ:{' '}
+                      Hiện tại:{' '}
                       {item.action === 'CREATE'
-                        ? 'Chưa xác định đã nhận'
+                        ? 'Đang chờ xác nhận'
                         : review.remoteWallets?.[item.id]
                         ? `${review.remoteWallets[item.id]?.name} · ${Number(
                             review.remoteWallets[item.id]?.balance,
@@ -393,7 +393,7 @@ export default function OfflineSyncReviewModal({
                     </Text>
                     {item.status === 'NEEDS_REVIEW' ? (
                       <Text style={styles.warning}>
-                        {item.lastError || 'Cần kiểm tra xung đột.'}
+                        {item.lastError || 'Đã có thay đổi khác, cần xem lại.'}
                       </Text>
                     ) : null}
                   </SelectableRow>
@@ -412,7 +412,7 @@ export default function OfflineSyncReviewModal({
                         : 'Xóa danh mục'}
                     </Text>
                     <Text style={styles.local}>
-                      Trên máy:{' '}
+                      Thay đổi mới:{' '}
                       {item.action === 'DELETE'
                         ? item.base?.name
                         : item.payload?.name}{' '}
@@ -422,15 +422,15 @@ export default function OfflineSyncReviewModal({
                         : item.payload?.type}
                     </Text>
                     <Text style={styles.remote}>
-                      Máy chủ:{' '}
+                      Hiện tại:{' '}
                       {item.action === 'CREATE'
-                        ? 'Chưa xác định đã nhận'
+                        ? 'Đang chờ xác nhận'
                         : review.remoteCategories?.[item.id]?.name ??
                           'Không còn danh mục'}
                     </Text>
                     {item.status === 'NEEDS_REVIEW' ? (
                       <Text style={styles.warning}>
-                        {item.lastError || 'Cần kiểm tra xung đột.'}
+                        {item.lastError || 'Đã có thay đổi khác, cần xem lại.'}
                       </Text>
                     ) : null}
                   </SelectableRow>
@@ -449,16 +449,16 @@ export default function OfflineSyncReviewModal({
                     </Text>
                     <Text style={styles.remote}>
                       {item.confirmedTransactionId
-                        ? 'Máy chủ: Đã ghi giao dịch; ảnh còn chờ tải lên'
+                        ? 'Đã lưu, ảnh hóa đơn đang chờ tải lên'
                         : mayHaveReachedServer(item)
-                        ? 'Máy chủ: Chưa xác định đã nhận khoản này'
+                        ? 'Đang chờ xác nhận'
                         : item.rejectedByServer
-                        ? 'Máy chủ: Đã từ chối; chưa ghi giao dịch'
-                        : 'Máy chủ: Chưa gửi giao dịch'}
+                        ? 'Chưa lưu được, cần xem lại'
+                        : 'Chưa đồng bộ'}
                     </Text>
                     {item.receipt ? (
                       <Text style={styles.remote}>
-                        Ảnh hóa đơn đã giữ trên máy.
+                        Có ảnh hóa đơn đính kèm.
                       </Text>
                     ) : null}
                   </SelectableRow>
@@ -475,7 +475,7 @@ export default function OfflineSyncReviewModal({
                         : 'Sửa giao dịch'}
                     </Text>
                     <Text style={styles.local}>
-                      Trên máy:{' '}
+                      Thay đổi mới:{' '}
                       {item.action === 'DELETE'
                         ? 'Đã xóa'
                         : `${
@@ -485,11 +485,11 @@ export default function OfflineSyncReviewModal({
                           )} · ${item.payload?.note || 'Không có ghi chú'}`}
                     </Text>
                     <Text style={styles.remote}>
-                      Máy chủ: {describe(review.remote[item.transactionId])}
+                      Hiện tại: {describe(review.remote[item.transactionId])}
                     </Text>
                     {item.status === 'NEEDS_REVIEW' ? (
                       <Text style={styles.warning}>
-                        Cần kiểm tra xung đột trước khi ghi lên máy chủ.
+                        Đã có thay đổi khác, cần xem lại.
                       </Text>
                     ) : null}
                   </SelectableRow>
@@ -511,7 +511,7 @@ export default function OfflineSyncReviewModal({
           >
             <Text style={styles.primaryText}>
               {allSelected
-                ? 'Dùng thay đổi trên máy'
+                ? 'Đồng bộ tất cả'
                 : `Đồng bộ ${selected.size} mục đã chọn`}
             </Text>
           </TouchableOpacity>
@@ -520,7 +520,7 @@ export default function OfflineSyncReviewModal({
             style={styles.secondary}
             onPress={() => onChoose('server')}
           >
-            <Text style={styles.secondaryText}>Giữ dữ liệu máy chủ</Text>
+            <Text style={styles.secondaryText}>Bỏ các thay đổi này</Text>
           </TouchableOpacity>
           <TouchableOpacity
             accessibilityRole="button"
