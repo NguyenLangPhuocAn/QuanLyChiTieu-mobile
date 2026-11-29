@@ -9,6 +9,7 @@ import BillReminderSession from './src/components/BillReminderSession';
 import OfflineSessionSync from './src/components/OfflineSessionSync';
 import HomeWidgetSession from './src/components/HomeWidgetSession';
 import PlanningSyncSession from './src/components/PlanningSyncSession';
+import AppNoticeHost from './src/components/AppNotice';
 
 const AccountWorkspace = () => {
   const { user } = useAuth();
@@ -19,6 +20,7 @@ const AccountWorkspace = () => {
       <HomeWidgetSession />
       <PlanningSyncSession />
       <AppNavigator />
+      <AppNoticeHost />
     </FinanceProvider>
   );
 };

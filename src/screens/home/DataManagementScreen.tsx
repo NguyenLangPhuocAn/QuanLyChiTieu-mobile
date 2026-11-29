@@ -83,6 +83,7 @@ import { formatCurrency } from '../../utils/format';
 import { parsePositiveMoneyInput } from '../../utils/moneyInput';
 import { homeWidget } from '../../native/homeWidget';
 import { getApiStorageBaseUrl } from '../../services/api';
+import { appNotice } from '../../components/AppNotice';
 import OfflineSyncReviewModal, {
   type OfflineSyncReview,
 } from '../../components/OfflineSyncReviewModal';
@@ -567,41 +568,66 @@ const DataManagementScreen = () => {
       setOfflineDrafts(await offlineTransactionQueue.list(scope.userId));
       setOfflineChanges(await offlineTransactionChanges.list(scope.userId));
       financeRefresh.emit();
-      Alert.alert(
-        'Đồng bộ giao dịch',
-        `Đã ghi ${
-          result.synced +
-          edits.synced +
-          categoryResult.synced +
-          walletResult.synced +
-          budgetResult.synced +
-          savingsResult.synced +
-          loanResult.synced +
-          loanCreateResult.synced
-        } · Còn chờ ${
-          result.pending +
-          edits.pending +
-          categoryResult.pending +
-          walletResult.pending +
-          budgetResult.pending +
-          savingsResult.pending +
-          loanResult.pending +
-          loanCreateResult.pending
-        } · Cần kiểm tra ${
-          result.needsReview +
-          edits.needsReview +
-          categoryResult.needsReview +
-          walletResult.needsReview +
-          budgetResult.needsReview +
-          savingsResult.needsReview +
-          loanResult.needsReview +
-          loanCreateResult.needsReview
-        }.`,
-      );
+      const syncedCount =
+        result.synced +
+        edits.synced +
+        categoryResult.synced +
+        walletResult.synced +
+        budgetResult.synced +
+        savingsResult.synced +
+        loanResult.synced +
+        loanCreateResult.synced;
+      const pendingCount =
+        result.pending +
+        edits.pending +
+        categoryResult.pending +
+        walletResult.pending +
+        budgetResult.pending +
+        savingsResult.pending +
+        loanResult.pending +
+        loanCreateResult.pending;
+      const reviewCount =
+        result.needsReview +
+        edits.needsReview +
+        categoryResult.needsReview +
+        walletResult.needsReview +
+        budgetResult.needsReview +
+        savingsResult.needsReview +
+        loanResult.needsReview +
+        loanCreateResult.needsReview;
+      if (!pendingCount && !reviewCount) {
+        appNotice.toast(
+          syncedCount
+            ? `Đã đồng bộ ${syncedCount} thay đổi`
+            : 'Không có gì cần đồng bộ',
+        );
+      } else {
+        appNotice.dialog(
+          'Chưa đồng bộ hết',
+          [
+            syncedCount ? `Đã đồng bộ ${syncedCount} thay đổi.` : '',
+            pendingCount
+              ? `${pendingCount} mục sẽ tự đồng bộ lại khi mạng ổn định.`
+              : '',
+            reviewCount
+              ? `${reviewCount} mục đã bị thay đổi ở nơi khác, hãy xem lại trong danh sách bên dưới.`
+              : '',
+          ]
+            .filter(Boolean)
+            .join(' '),
+          [{ text: 'Đã hiểu' }],
+          'warning',
+        );
+      }
     } catch (error) {
-      Alert.alert(
+      appNotice.dialog(
         'Chưa đồng bộ được',
-        getUserFriendlyErrorMessage(error, 'Bản nháp vẫn được giữ trên máy.'),
+        getUserFriendlyErrorMessage(
+          error,
+          'Các thay đổi vẫn được giữ. Hãy thử lại khi có mạng.',
+        ),
+        [{ text: 'Đã hiểu' }],
+        'error',
       );
     } finally {
       setIsSyncingDrafts(false);
@@ -812,9 +838,9 @@ const DataManagementScreen = () => {
         syncWith(expected).catch(() => undefined);
         return;
       }
-      Alert.alert(
+      appNotice.dialog(
         'Xóa mục không chọn?',
-        `${selected.length} mục đã chọn sẽ được đồng bộ. ${dropped} mục không chọn sẽ bị xóa khỏi điện thoại và không gửi lên máy chủ.`,
+        `${selected.length} mục đã chọn sẽ được đồng bộ. ${dropped} mục không chọn sẽ bị xóa và không thể khôi phục.`,
         [
           { text: 'Quay lại', style: 'cancel' },
           {
@@ -825,22 +851,25 @@ const DataManagementScreen = () => {
               discardUnselected(review.userId, selected, review, expected)
                 .then(syncWith)
                 .catch(error =>
-                  Alert.alert(
-                    'Chưa hoàn tất',
+                  appNotice.dialog(
+                    'Chưa đồng bộ được',
                     getUserFriendlyErrorMessage(
                       error,
-                      'Dữ liệu trên máy vẫn được giữ nguyên.',
+                      'Các thay đổi vẫn được giữ nguyên.',
                     ),
+                    [{ text: 'Đã hiểu' }],
+                    'error',
                   ),
                 );
             },
           },
         ],
+        'danger',
       );
       return;
     }
-    Alert.alert(
-      'Bỏ thay đổi trên máy?',
+    appNotice.dialog(
+      'Bỏ các thay đổi này?',
       `${
         review.drafts.length +
         review.changes.length +
@@ -850,7 +879,7 @@ const DataManagementScreen = () => {
         (review.savingsGoals?.length ?? 0) +
         (review.loanDebts?.length ?? 0) +
         (review.loanCreates?.length ?? 0)
-      } thay đổi chưa đồng bộ sẽ bị bỏ khỏi điện thoại. Dữ liệu trên máy chủ được giữ nguyên.`,
+      } thay đổi chưa đồng bộ sẽ bị xóa. Dữ liệu đã đồng bộ trước đó vẫn giữ nguyên.`,
       [
         { text: 'Quay lại', style: 'cancel' },
         {
@@ -946,11 +975,17 @@ const DataManagementScreen = () => {
               financeRefresh.emit();
             };
             discard().catch(error =>
-              Alert.alert('Chưa bỏ được', getUserFriendlyErrorMessage(error)),
+              appNotice.dialog(
+                'Chưa bỏ được thay đổi',
+                getUserFriendlyErrorMessage(error),
+                [{ text: 'Đã hiểu' }],
+                'error',
+              ),
             );
           },
         },
       ],
+      'danger',
     );
   };
 

@@ -315,17 +315,13 @@ it('shows the actual offline transaction before manual sync and lets the user de
   expect(
     renderer!.root
       .findAllByType(Text)
-      .some(node =>
-        String(node.props.children).includes('Máy chủ: Chưa gửi giao dịch'),
-      ),
+      .some(node => node.props.children === 'Chưa đồng bộ'),
   ).toBe(false);
   await showReviewDetails();
   expect(
     renderer!.root
       .findAllByType(Text)
-      .some(node =>
-        String(node.props.children).includes('Máy chủ: Chưa gửi giao dịch'),
-      ),
+      .some(node => node.props.children === 'Chưa đồng bộ'),
   ).toBe(true);
   expect(offlineTransactionQueue.sync).not.toHaveBeenCalled();
   await act(async () => review().props.onChoose('later'));
@@ -376,7 +372,7 @@ it('warns before editing or removing a payment whose server result is unknown', 
       .findAllByType(Text)
       .some(node =>
         String(node.props.children).includes(
-          'Máy chủ: Chưa xác định đã nhận khoản này',
+          'Đang chờ xác nhận',
         ),
       ),
   ).toBe(true);

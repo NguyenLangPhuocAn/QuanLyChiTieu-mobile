@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, AppState } from 'react-native';
+import { AppState } from 'react-native';
+import { appNotice } from './AppNotice';
+import { openDataManagement } from '../navigation/navigationRef';
 import { useAuth } from '../context/AuthContext';
 import { homeWidget } from '../native/homeWidget';
 import { offlineTransactionQueue } from '../services/offlineTransactionQueue';
@@ -581,27 +583,53 @@ export default function OfflineSessionSync({
                     loanResult.pending ||
                     loanCreateResult.pending,
                 );
-                Alert.alert(
-                  'Còn dữ liệu cần kiểm tra',
-                  `${
-                    result.pending +
-                    edits.pending +
-                    categoryResult.pending +
-                    walletResult.pending +
-                    budgetResult.pending +
-                    savingsResult.pending +
-                    loanResult.pending +
-                    loanCreateResult.pending
-                  } đang chờ · ${
-                    result.needsReview +
-                    edits.needsReview +
-                    categoryResult.needsReview +
-                    walletResult.needsReview +
-                    budgetResult.needsReview +
-                    savingsResult.needsReview +
-                    loanResult.needsReview +
-                    loanCreateResult.needsReview
-                  } cần xem lại.`,
+                const pendingCount =
+                  result.pending +
+                  edits.pending +
+                  categoryResult.pending +
+                  walletResult.pending +
+                  budgetResult.pending +
+                  savingsResult.pending +
+                  loanResult.pending +
+                  loanCreateResult.pending;
+                const reviewCount =
+                  result.needsReview +
+                  edits.needsReview +
+                  categoryResult.needsReview +
+                  walletResult.needsReview +
+                  budgetResult.needsReview +
+                  savingsResult.needsReview +
+                  loanResult.needsReview +
+                  loanCreateResult.needsReview;
+                const syncedCount =
+                  result.synced +
+                  edits.synced +
+                  categoryResult.synced +
+                  walletResult.synced +
+                  budgetResult.synced +
+                  savingsResult.synced +
+                  loanResult.synced +
+                  loanCreateResult.synced;
+                appNotice.dialog(
+                  'Chưa đồng bộ hết',
+                  [
+                    syncedCount ? `Đã đồng bộ ${syncedCount} thay đổi.` : '',
+                    pendingCount
+                      ? `${pendingCount} mục sẽ tự đồng bộ lại khi mạng ổn định.`
+                      : '',
+                    reviewCount
+                      ? `${reviewCount} mục đã bị thay đổi ở nơi khác, bạn cần xem lại.`
+                      : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' '),
+                  reviewCount
+                    ? [
+                        { text: 'Để sau', style: 'cancel' },
+                        { text: 'Xem lại', onPress: openDataManagement },
+                      ]
+                    : [{ text: 'Đã hiểu' }],
+                  'warning',
                 );
               } else {
                 shownKey = '';
@@ -615,21 +643,20 @@ export default function OfflineSessionSync({
                   loanResult.synced +
                   loanCreateResult.synced;
                 if (savedCount > 0 && current())
-                  Alert.alert(
-                    'Đã sao lưu dữ liệu thành công',
-                    `${savedCount} thay đổi đã được lưu lên máy chủ.`,
-                  );
+                  appNotice.toast(`Đã đồng bộ ${savedCount} thay đổi`);
               }
             }
             if (current()) await refresh();
-          } catch (error) {
+          } catch {
             shownKey = '';
             retryAfterChoice = source === 'local';
-            Alert.alert(
-              'Chưa hoàn tất',
-              error instanceof Error
-                ? error.message
-                : 'Dữ liệu trên máy vẫn được giữ nguyên.',
+            appNotice.dialog(
+              source === 'local' ? 'Chưa đồng bộ được' : 'Chưa bỏ được thay đổi',
+              source === 'local'
+                ? 'Các thay đổi vẫn được giữ, app sẽ tự thử lại khi có mạng.'
+                : 'Các thay đổi vẫn còn. Hãy thử lại khi có mạng.',
+              [{ text: 'Đã hiểu' }],
+              'error',
             );
           } finally {
             asking = false;
@@ -655,9 +682,9 @@ export default function OfflineSessionSync({
               choose('local').catch(() => undefined);
               return;
             }
-            Alert.alert(
+            appNotice.dialog(
               'Xóa mục không chọn?',
-              `${selected.length} mục đã chọn sẽ được đồng bộ. ${dropped} mục không chọn sẽ bị xóa khỏi điện thoại và không gửi lên máy chủ.`,
+              `${selected.length} mục đã chọn sẽ được đồng bộ. ${dropped} mục không chọn sẽ bị xóa và không thể khôi phục.`,
               [
                 { text: 'Quay lại', style: 'cancel' },
                 {
@@ -670,10 +697,11 @@ export default function OfflineSessionSync({
                   },
                 },
               ],
+              'danger',
             );
           } else {
-            Alert.alert(
-              'Bỏ thay đổi trên máy?',
+            appNotice.dialog(
+              'Bỏ các thay đổi này?',
               `${
                 drafts.length +
                 changes.length +
@@ -683,7 +711,7 @@ export default function OfflineSessionSync({
                 savingsGoals.length +
                 loanDebts.length +
                 loanCreates.length
-              } thay đổi chưa đồng bộ sẽ bị bỏ khỏi điện thoại. Dữ liệu trên máy chủ được giữ nguyên.`,
+              } thay đổi chưa đồng bộ sẽ bị xóa. Dữ liệu đã đồng bộ trước đó vẫn giữ nguyên.`,
               [
                 { text: 'Quay lại', style: 'cancel' },
                 {
@@ -696,6 +724,7 @@ export default function OfflineSessionSync({
                   },
                 },
               ],
+              'danger',
             );
           }
         };

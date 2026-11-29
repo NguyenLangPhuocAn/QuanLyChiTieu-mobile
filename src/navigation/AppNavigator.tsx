@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
+import { navigationRef } from './navigationRef';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import LaunchScreen from '../screens/auth/LaunchScreen';
@@ -221,7 +222,7 @@ const AppNavigator = () => {
   }
 
   return (
-    <NavigationContainer linking={linking}>
+    <NavigationContainer ref={navigationRef} linking={linking}>
       {isAuthenticated && mustChangePassword ? (
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen

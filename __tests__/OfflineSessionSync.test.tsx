@@ -270,7 +270,7 @@ it('previews a local loan against its server wallet before sending it', async ()
       .some(node => node.props.children === '1 thay đổi chưa đồng bộ'),
   ).toBe(true);
   expect(loanCreateQueue.sync).not.toHaveBeenCalled();
-  await act(async () => pressReview('Dùng thay đổi trên máy'));
+  await act(async () => pressReview('Đồng bộ tất cả'));
   expect(loanCreateQueue.sync).toHaveBeenCalledWith(
     'qa',
     9,
@@ -317,7 +317,7 @@ it('shows a pending budget and waits for the user before syncing it', async () =
   ).toBe(true);
   expect(budgetQueue.sync).not.toHaveBeenCalled();
   await act(async () => {
-    pressReview('Dùng thay đổi trên máy');
+    pressReview('Đồng bộ tất cả');
   });
   expect(budgetQueue.sync).toHaveBeenCalledTimes(1);
 });
@@ -357,7 +357,7 @@ it('shows a saved goal edit and waits for the local choice', async () => {
       .some(node => node.props.children === '1 thay đổi chưa đồng bộ'),
   ).toBe(true);
   expect(savingsQueue.sync).not.toHaveBeenCalled();
-  await act(async () => pressReview('Dùng thay đổi trên máy'));
+  await act(async () => pressReview('Đồng bộ tất cả'));
   expect(savingsQueue.sync).toHaveBeenCalledTimes(1);
 });
 
@@ -393,7 +393,7 @@ it('reviews a saved Vay/Nợ edit before sending it', async () => {
       .some(node => node.props.children === '1 thay đổi chưa đồng bộ'),
   ).toBe(true);
   expect(loanQueue.sync).not.toHaveBeenCalled();
-  await act(async () => pressReview('Dùng thay đổi trên máy'));
+  await act(async () => pressReview('Đồng bộ tất cả'));
   expect(loanQueue.sync).toHaveBeenCalledWith(
     'qa',
     9,
@@ -419,7 +419,7 @@ it('waits for an explicit local choice before sending any money to the server', 
   });
   expect(queue.sync).not.toHaveBeenCalled();
   await act(async () => {
-    pressReview('Dùng thay đổi trên máy');
+    pressReview('Đồng bộ tất cả');
   });
   expect(queue.sync).toHaveBeenCalledTimes(1);
   expect(queue.discardLocal).not.toHaveBeenCalled();
@@ -431,7 +431,7 @@ it('requires a second confirmation before discarding local writes', async () => 
     renderer = TestRenderer.create(<OfflineSessionSync />);
   });
   await act(async () => {
-    pressReview('Giữ dữ liệu máy chủ');
+    pressReview('Bỏ các thay đổi này');
   });
   expect(queue.discardLocal).not.toHaveBeenCalled();
   await act(async () => {
@@ -450,7 +450,7 @@ it('prompts again for a later write with the same draft identifier and timestamp
     renderer = TestRenderer.create(<OfflineSessionSync />);
   });
   await act(async () => {
-    pressReview('Giữ dữ liệu máy chủ');
+    pressReview('Bỏ các thay đổi này');
     choice('Bỏ thay đổi').onPress?.();
   });
   await act(async () => {
@@ -582,7 +582,7 @@ it('asks again after a confirmed sync loses its network response and keeps the d
       renderer = TestRenderer.create(<OfflineSessionSync />);
     });
     await act(async () => {
-      pressReview('Dùng thay đổi trên máy');
+      pressReview('Đồng bộ tất cả');
     });
     expect(queue.sync).toHaveBeenCalledTimes(1);
     expect(queue.discardLocal).not.toHaveBeenCalled();
@@ -647,7 +647,7 @@ it('ignores an old account review after switching accounts', async () => {
   });
   const target = renderer!.root
     .findAllByType(Text)
-    .find(node => node.props.children === 'Dùng thay đổi trên máy');
+    .find(node => node.props.children === 'Đồng bộ tất cả');
   expect(target).toBeDefined();
   let parent = target!.parent;
   while (parent && typeof parent.props.onPress !== 'function')
