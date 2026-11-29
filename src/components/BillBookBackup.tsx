@@ -174,9 +174,7 @@ export default function BillBookBackup({
         <>
           <Text style={styles.title}>Sao lưu lịch và khoản dự kiến</Text>
           <Text style={styles.text}>
-            File thường, không cần mật khẩu. Lưu và khôi phục ngay trên máy,
-            không cần mạng. Gồm lịch hóa đơn và thu/chi dự kiến. Chọn file sẽ tự
-            hiện bản xem trước.
+            Lưu hoặc khôi phục lịch hóa đơn và thu/chi dự kiến bằng file.
           </Text>
           <ActionButton
             label="Lưu file lịch"

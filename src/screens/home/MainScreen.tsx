@@ -590,14 +590,14 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
           if (!cached || showIndicator) {
             Alert.alert(
               cached
-                ? 'Đang dùng dữ liệu trên máy'
+                ? 'Không có kết nối mạng'
                 : freshReferences || references
                 ? 'Dữ liệu tải chưa đủ'
                 : 'Không tải được dữ liệu',
               cached
-                ? 'Không kết nối được máy chủ. Ứng dụng đang hiển thị bản dữ liệu gần nhất trên thiết bị.'
+                ? 'Bạn vẫn có thể ghi thu chi bình thường.'
                 : freshReferences || references
-                ? 'Có thể chọn ví và danh mục đã tải để ghi Thu/Chi. Lịch sử và số dư có thể chưa đủ dữ liệu.'
+                ? 'Bạn vẫn có thể ghi thu chi bình thường.'
                 : getUserFriendlyErrorMessage(error, 'Không thể tải dữ liệu.'),
             );
           }

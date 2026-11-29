@@ -914,24 +914,6 @@ const BudgetsScreen = ({ navigation, route }: Props) => {
           />
         }
       >
-        {cachedAt ? (
-          <View style={styles.cacheNotice}>
-            <Text style={styles.cacheNoticeTitle}>
-              Dữ liệu ngân sách đã lưu
-            </Text>
-            <Text style={styles.cacheNoticeText}>
-              Cập nhật lúc {new Date(cachedAt).toLocaleString('vi-VN')}. Số đã
-              chi và còn lại có thể đã thay đổi. Thay đổi mới sẽ lưu trên máy và
-              được đối chiếu khi có mạng.
-            </Text>
-            <TouchableOpacity
-              accessibilityRole="button"
-              onPress={() => fetchData(true)}
-            >
-              <Text style={styles.cacheRefresh}>Cập nhật dữ liệu</Text>
-            </TouchableOpacity>
-          </View>
-        ) : null}
         <View style={styles.statRow}>
           <View style={styles.statItem}>
             <Text style={styles.statValue}>{pageMeta.total}</Text>
@@ -1111,7 +1093,7 @@ const BudgetsScreen = ({ navigation, route }: Props) => {
                     <Text style={styles.walletName}>{budget.name}</Text>
                     {pendingChange ? (
                       <Text style={styles.periodText}>
-                        Đang lưu trên máy · Chờ đối chiếu
+                        Chờ đồng bộ
                       </Text>
                     ) : null}
                     <Text style={styles.periodText}>

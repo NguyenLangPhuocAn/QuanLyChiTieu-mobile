@@ -535,12 +535,12 @@ const WalletsScreen = ({ navigation, route }: Props) => {
           <View style={styles.emptyCard}>
             <Text style={styles.emptyTitle}>
               {isOfflineSession
-                ? 'Chưa có dữ liệu ví trên máy'
+                ? 'Chưa có ví'
                 : 'Bạn chưa có ví nào'}
             </Text>
             <Text style={styles.emptyText}>
               {isOfflineSession
-                ? 'Kết nối mạng và mở danh sách ví một lần để tải dữ liệu.'
+                ? 'Hãy kết nối mạng để tải ví.'
                 : 'Tạo ví đầu tiên để bắt đầu theo dõi số dư, ngân sách và giao dịch.'}
             </Text>
             {!isOfflineSession ? (

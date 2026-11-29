@@ -191,9 +191,9 @@ export default function PlanningSyncControls({
           ? 'Hai thiết bị cùng sửa. Dữ liệu được giữ lại để bạn chọn.'
           : status?.enabled
           ? pending
-            ? 'Có thay đổi đang chờ đồng bộ. Giữ trên máy khi mất mạng.'
-            : 'Đã đồng bộ lịch. Tự cập nhật khi app đang mở và có mạng.'
-          : 'Lịch hóa đơn và khoản dự kiến hiện lưu trên máy. Bật đồng bộ để dùng chung giữa thiết bị.'}
+            ? 'Có thay đổi chờ đồng bộ.'
+            : 'Đã đồng bộ lịch.'
+          : 'Bật đồng bộ để dùng lịch trên nhiều thiết bị.'}
       </Text>
       {preview && (
         <View style={styles.preview}>

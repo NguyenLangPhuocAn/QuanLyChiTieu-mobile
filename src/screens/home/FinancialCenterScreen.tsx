@@ -395,21 +395,21 @@ const FinancialCenterScreen = ({ navigation, route }: Props) => {
           <View style={styles.loadingCard}>
             <ActivityIndicator color={Colors.primary} />
             <Text style={styles.muted}>
-              Đang đọc dữ liệu gần nhất trên máy…
+              Đang tải…
             </Text>
           </View>
         ) : !cache ? (
           <View style={styles.warningCard}>
             <AlertTriangle size={21} color="#9A5A00" />
             <Text style={styles.warningText}>
-              Chưa có dữ liệu gần nhất. Quay lại Tổng quan và làm mới một lần.
+              Chưa có dữ liệu. Hãy kết nối mạng để tải.
             </Text>
           </View>
         ) : !cache.wallets.some(wallet => wallet.currency === currency) ? (
           <View style={styles.warningCard}>
             <AlertTriangle size={21} color="#9A5A00" />
             <Text style={styles.warningText}>
-              Chưa có dữ liệu ví cùng tiền tệ trên máy để tính mức chi hôm nay.
+              Chưa có ví cùng tiền tệ để tính mức chi hôm nay.
             </Text>
           </View>
         ) : null}

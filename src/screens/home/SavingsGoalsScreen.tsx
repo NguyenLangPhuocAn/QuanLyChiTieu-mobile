@@ -777,34 +777,6 @@ const SavingsGoalsScreen = ({ navigation }: Props) => {
           }
           contentContainerStyle={styles.content}
         >
-          {!pendingLoaded ? (
-            <View style={styles.cacheNotice}>
-              <Text style={styles.cacheNoticeTitle}>
-                Đang kiểm tra thay đổi trên máy
-              </Text>
-              <Text style={styles.cacheNoticeText}>
-                Chưa thể sửa mục tiêu hoặc chuyển tiền cho đến khi đọc xong dữ
-                liệu đang chờ.
-              </Text>
-            </View>
-          ) : null}
-          {cachedAt ? (
-            <View style={styles.cacheNotice}>
-              <Text style={styles.cacheNoticeTitle}>
-                Mục tiêu đã lưu · {new Date(cachedAt).toLocaleString('vi-VN')}
-              </Text>
-              <Text style={styles.cacheNoticeText}>
-                Số tiền và tiến độ có thể đã thay đổi. Bạn có thể sửa thông tin
-                mục tiêu trên máy; cần mạng để góp hoặc rút tiền.
-              </Text>
-              <TouchableOpacity
-                accessibilityRole="button"
-                onPress={() => loadData(true)}
-              >
-                <Text style={styles.cacheRefresh}>Cập nhật dữ liệu</Text>
-              </TouchableOpacity>
-            </View>
-          ) : null}
           {loadError ? (
             <TouchableOpacity
               style={styles.inlineError}

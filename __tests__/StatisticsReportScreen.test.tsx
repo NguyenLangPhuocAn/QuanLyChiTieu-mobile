@@ -95,7 +95,7 @@ it('uses cached statistics offline without technical captions and suppresses fal
     );
   });
   const view = JSON.stringify(renderer.toJSON());
-  expect(view).toContain('Chưa có giao dịch đã tải trên máy');
+  expect(view).toContain('Chưa có dữ liệu thống kê');
   expect(view).not.toContain('Số dư còn lại tháng này');
   expect(service.get).not.toHaveBeenCalled();
 });

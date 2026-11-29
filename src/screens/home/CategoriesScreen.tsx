@@ -578,7 +578,7 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
           <View style={styles.emptyCard}>
             <Text style={styles.emptyTitle}>
               {isOfflineSession && !cachedAt
-                ? 'Chưa có danh mục trên máy'
+                ? 'Chưa có danh mục'
                 : 'Không tìm thấy danh mục'}
             </Text>
           </View>

@@ -295,9 +295,7 @@ const LoanDebtsScreen = ({ navigation }: Props) => {
                   {getLoanDebtTypeLabel(item.payload.type)} · {item.wallet.name}
                 </Text>
                 <Text style={styles.detail}>
-                  {item.attempts > 0
-                    ? 'Chưa rõ máy chủ đã ghi hay chưa. Khi có mạng, mở Dữ liệu và xuất nhập để đối chiếu.'
-                    : 'Chưa gửi lên máy chủ. Khi có mạng, mở Dữ liệu và xuất nhập để đối chiếu.'}
+                  Chờ đồng bộ
                 </Text>
               </View>
             ))}
@@ -458,7 +456,7 @@ const LoanDebtsScreen = ({ navigation }: Props) => {
                   </Text>
                   {pendingChanges.some(change => change.id === record.id) ? (
                     <Text style={styles.meta}>
-                      Đã sửa trên máy · chờ đối chiếu
+                      Chờ đồng bộ
                     </Text>
                   ) : null}
                 </View>

@@ -323,17 +323,8 @@ export default function MoneyCalendarScreen({ navigation }: Props) {
                     ngân sách từng danh mục.
                   </Text>
                   <Text style={s.muted}>
-                    Hóa đơn biến động dùng mức tối đa. Khoản đã chi nhưng chưa
-                    liên kết hóa đơn vẫn được dành tiền; bản chờ có thể đã được
-                    server nhận nên cách tính này thận trọng.
-                  </Text>
-                  <Text style={s.muted}>
-                    Số liệu trên máy:{' '}
-                    {data?.cache.updatedAt
-                      ? new Date(data.cache.updatedAt).toLocaleString('vi-VN')
-                      : 'chưa rõ thời điểm'}
-                    . Mức tham khảo, chưa tính các khoản bạn chưa ghi hoặc chưa
-                    đặt lịch.
+                    Hóa đơn biến động dùng mức tối đa. Đây là mức tham khảo,
+                    chưa tính các khoản bạn chưa ghi hoặc chưa đặt lịch.
                   </Text>
                 </>
               )}

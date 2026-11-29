@@ -1524,8 +1524,8 @@ const StatisticsScreen = ({ navigation, route }: Props) => {
         <View style={styles.content}>
           <Text style={styles.headerMeta}>
             {cacheChecked
-              ? 'Chưa có giao dịch đã tải trên máy để tính thống kê. Hãy kết nối và mở Tổng quan một lần.'
-              : 'Đang đọc dữ liệu trên máy…'}
+              ? 'Chưa có dữ liệu thống kê. Hãy kết nối mạng để tải.'
+              : 'Đang tải…'}
           </Text>
         </View>
       </View>
