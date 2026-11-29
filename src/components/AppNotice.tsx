@@ -109,9 +109,23 @@ export default function AppNoticeHost() {
     }, 2600);
   }, [toast, fade]);
 
-  const dialog = queue[0];
+  // Chờ hộp chọn đồng bộ (hoặc hộp khác) đóng hẳn rồi mới mở hộp mới; mở
+  // chồng lên một Modal đang đóng dễ làm hộp mới không hiện.
+  const [shownId, setShownId] = useState<number | null>(null);
+  useEffect(() => {
+    const next = queue[0];
+    if (!next) {
+      setShownId(null);
+      return;
+    }
+    if (shownId === next.id) return;
+    const wait = setTimeout(() => setShownId(next.id), 350);
+    return () => clearTimeout(wait);
+  }, [queue, shownId]);
+  const dialog = queue[0]?.id === shownId ? queue[0] : undefined;
   const close = (action?: NoticeAction) => {
     setQueue(items => items.slice(1));
+    setShownId(null);
     action?.onPress?.();
   };
   const cancel = dialog?.actions.find(item => item.style === 'cancel');
