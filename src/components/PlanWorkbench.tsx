@@ -118,7 +118,7 @@ export default function PlanWorkbench({
         await AsyncStorage.setItem(key, JSON.stringify(snapshot));
         setSaved(snapshot);
         Alert.alert(
-          'Đã lưu phương án trên máy',
+          'Đã lưu phương án',
           'Bạn có thể mở lại để so với thực tế. Chưa tạo ngân sách hoặc chuyển tiền.',
         );
       } catch {
@@ -206,7 +206,7 @@ export default function PlanWorkbench({
         disabled={busy || !loaded || storageError || !valid || !schedule.length}
         onPress={save}
         loading={busy}
-        label={saved ? 'Lưu thay phương án trên máy' : 'Lưu phương án trên máy'}
+        label={saved ? 'Lưu thay phương án' : 'Lưu phương án'}
       />
       <Text style={styles.help}>
         Lưu riêng cho tài khoản trên thiết bị này; chưa đồng bộ server. Gỡ

@@ -713,8 +713,8 @@ const BudgetsScreen = ({ navigation, route }: Props) => {
           setPage(1);
           setModalVisible(false);
           Alert.alert(
-            'Đã lưu trên máy',
-            'Ngân sách sẽ được đối chiếu trước khi đồng bộ.',
+            'Đã lưu',
+            'Sẽ đồng bộ khi có mạng.',
           );
         };
         if (offline) {
@@ -792,8 +792,8 @@ const BudgetsScreen = ({ navigation, route }: Props) => {
                 await offlineBudgetQueue.remove(userId, editingBudget);
                 setModalVisible(false);
                 Alert.alert(
-                  'Đã lưu trên máy',
-                  'Xóa Ngân sách sẽ được đối chiếu trước khi đồng bộ.',
+                  'Đã lưu',
+                  'Sẽ đồng bộ khi có mạng.',
                 );
                 return;
               }
@@ -808,8 +808,8 @@ const BudgetsScreen = ({ navigation, route }: Props) => {
                 await offlineBudgetQueue.remove(userId, editingBudget, true);
                 setModalVisible(false);
                 Alert.alert(
-                  'Đã lưu trên máy',
-                  'Chưa xác nhận máy chủ đã xóa. Hãy đối chiếu khi có mạng lại.',
+                  'Đã lưu',
+                  'Sẽ đồng bộ khi có mạng.',
                 );
                 return;
               }

@@ -264,7 +264,7 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
     if (usingLocalData || isOfflineSession) {
       Alert.alert(
         'Cần mạng để tải icon',
-        'Danh mục vẫn lưu được trên máy. Bạn có thể thêm icon sau khi có mạng.',
+        'Bạn có thể thêm icon sau khi có mạng.',
       );
       return;
     }
@@ -364,7 +364,7 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
         financeRefresh.emit();
         closeModal();
         Alert.alert(
-          'Đã lưu trên máy',
+          'Đã lưu',
           'Danh mục sẽ được xem trước khi đồng bộ khi có mạng lại.',
         );
         return;
@@ -384,8 +384,8 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
           await displayCategories(user.id, baseCategories.current);
           closeModal();
           Alert.alert(
-            'Đã lưu trên máy',
-            'Chưa xác nhận được máy chủ đã nhận. Thay đổi sẽ được đối chiếu khi có mạng lại.',
+            'Đã lưu',
+            'Sẽ đồng bộ khi có mạng.',
           );
           return;
         }
@@ -411,8 +411,8 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
           await displayCategories(user.id, baseCategories.current);
           closeModal();
           Alert.alert(
-            'Đã lưu trên máy',
-            'Chưa xác nhận được máy chủ đã nhận. Danh mục sẽ được đối chiếu khi có mạng lại.',
+            'Đã lưu',
+            'Sẽ đồng bộ khi có mạng.',
           );
           return;
         }
@@ -465,7 +465,7 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
         financeRefresh.emit();
         closeModal();
         Alert.alert(
-          'Đã lưu trên máy',
+          'Đã lưu',
           'Thay đổi sẽ được xem trước khi đồng bộ.',
         );
         return;
@@ -478,8 +478,8 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
         await displayCategories(user.id, baseCategories.current);
         closeModal();
         Alert.alert(
-          'Đã lưu trên máy',
-          'Chưa xác nhận được máy chủ đã xóa. Thay đổi sẽ được đối chiếu khi có mạng lại.',
+          'Đã lưu',
+          'Sẽ đồng bộ khi có mạng.',
         );
         return;
       }

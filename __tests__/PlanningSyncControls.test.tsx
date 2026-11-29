@@ -106,14 +106,14 @@ it('loads locally without network, previews content and only opts in on explicit
 it('discards old confirmation after background, closing preview or account change', async () => {
   await mount();
   await act(async () => press('Đồng bộ lịch giữa thiết bị'));
-  await act(async () => press('Giữ bản trên máy'));
+  await act(async () => press('Giữ lịch trên điện thoại'));
   const old = accept();
   await act(async () => listeners.forEach(l => l('background')));
   await act(async () => old());
   expect(planningSync.confirm).not.toHaveBeenCalled();
   await act(async () => listeners.forEach(l => l('active')));
   await act(async () => press('Đồng bộ lịch giữa thiết bị'));
-  await act(async () => press('Giữ bản trên máy'));
+  await act(async () => press('Giữ lịch trên điện thoại'));
   const next = accept();
   await act(async () =>
     renderer.update(<Controls scope={{ ...scope, userId: 9 }} />),

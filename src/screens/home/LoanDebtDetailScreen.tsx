@@ -239,7 +239,7 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
       if (!pendingLoaded || pendingChange) {
         Alert.alert(
           'Chưa thể thanh toán',
-          'Hãy đối chiếu thay đổi Vay/Nợ trên máy trước.',
+          'Hãy đồng bộ thay đổi Vay/Nợ trước.',
         );
         return;
       }
@@ -320,7 +320,7 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
       if (!user?.id || !pendingLoaded || !metadataName.trim()) {
         Alert.alert(
           'Thiếu thông tin',
-          'Hãy nhập tên người và kiểm tra dữ liệu trên máy.',
+          'Hãy nhập tên người.',
         );
         return;
       }
@@ -334,7 +334,7 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
         await offlineLoanDebtQueue.update(user.id, record, payload);
         setMetadataVisible(false);
         Alert.alert(
-          'Đã lưu trên máy',
+          'Đã lưu',
           'Thay đổi sẽ được xem trước khi có mạng lại.',
         );
       } catch (error) {
@@ -390,7 +390,7 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
             onPress={() => {
               if (!pendingLoaded) {
                 Alert.alert(
-                  'Chưa đọc được dữ liệu trên máy',
+                  'Chưa đọc được dữ liệu',
                   'Hãy mở lại khoản Vay/Nợ trước khi sửa.',
                 );
                 return;
@@ -401,8 +401,8 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
                   pendingChange?.status === 'NEEDS_REVIEW'
                 ) {
                   Alert.alert(
-                    'Cần đối chiếu',
-                    'Khoản này đã được thử gửi. Hãy xem bản máy chủ trước khi sửa tiếp.',
+                    'Đang chờ đồng bộ',
+                    'Khoản này đang chờ đồng bộ. Hãy kết nối mạng trước khi sửa tiếp.',
                   );
                   return;
                 }
@@ -651,7 +651,7 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
                 accessibilityLabel="Lưu thông tin vay nợ trên máy"
               >
                 <Text style={styles.primaryText}>
-                  {saving ? 'Đang lưu...' : 'Lưu trên máy'}
+                  {saving ? 'Đang lưu...' : 'Lưu'}
                 </Text>
               </TouchableOpacity>
             </ScrollView>

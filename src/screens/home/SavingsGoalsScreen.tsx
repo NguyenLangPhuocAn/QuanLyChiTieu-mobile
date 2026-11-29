@@ -318,7 +318,7 @@ const SavingsGoalsScreen = ({ navigation }: Props) => {
   const openEdit = (goal: SavingsGoal) => {
     if (!pendingLoaded) {
       Alert.alert(
-        'Chưa đọc được dữ liệu trên máy',
+        'Chưa đọc được dữ liệu',
         'Hãy mở lại màn mục tiêu trước khi sửa.',
       );
       return;
@@ -331,7 +331,7 @@ const SavingsGoalsScreen = ({ navigation }: Props) => {
       )
     ) {
       Alert.alert(
-        'Cần đối chiếu mục tiêu',
+        'Mục tiêu đang chờ đồng bộ',
         'Mục tiêu này cần được kiểm tra khi có mạng trước khi sửa tiếp.',
       );
       return;
@@ -350,7 +350,7 @@ const SavingsGoalsScreen = ({ navigation }: Props) => {
     runSavingsMutation(async () => {
       if (editingGoal && !pendingLoaded) {
         Alert.alert(
-          'Chưa đọc được dữ liệu trên máy',
+          'Chưa đọc được dữ liệu',
           'Hãy mở lại màn mục tiêu trước khi sửa.',
         );
         return;
@@ -421,7 +421,7 @@ const SavingsGoalsScreen = ({ navigation }: Props) => {
             await offlineSavingsGoalQueue.update(user.id, editingGoal, payload);
             savedGoal = editingGoal;
             Alert.alert(
-              'Đã lưu trên máy',
+              'Đã lưu',
               'Thay đổi mục tiêu sẽ được xem trước khi có mạng lại.',
             );
           } else {
@@ -446,8 +446,8 @@ const SavingsGoalsScreen = ({ navigation }: Props) => {
               );
               savedGoal = editingGoal;
               Alert.alert(
-                'Cần đối chiếu',
-                'Yêu cầu có thể đã tới máy chủ. Kiểm tra khi có mạng lại trước khi sửa tiếp.',
+                'Đang chờ đồng bộ',
+                'Thay đổi đang chờ đồng bộ. Hãy kết nối mạng trước khi sửa tiếp.',
               );
             }
           }
@@ -503,7 +503,7 @@ const SavingsGoalsScreen = ({ navigation }: Props) => {
     ) {
       Alert.alert(
         'Chưa thể chuyển tiền',
-        'Hãy đối chiếu mục tiêu đang chờ và kết nối mạng trước khi góp hoặc rút.',
+        'Hãy kết nối mạng để đồng bộ mục tiêu trước khi góp hoặc rút.',
       );
       return;
     }
@@ -530,7 +530,7 @@ const SavingsGoalsScreen = ({ navigation }: Props) => {
         !pendingLoaded ||
         (entryGoal && pendingGoalChanges.some(item => item.id === entryGoal.id))
       ) {
-        Alert.alert('Chưa thể chuyển tiền', 'Mục tiêu đang chờ đối chiếu.');
+        Alert.alert('Chưa thể chuyển tiền', 'Mục tiêu đang chờ đồng bộ.');
         return;
       }
       if (cachedAt) {
@@ -619,7 +619,7 @@ const SavingsGoalsScreen = ({ navigation }: Props) => {
     ) {
       Alert.alert(
         'Chưa thể xóa mục tiêu',
-        'Hãy đối chiếu thay đổi trên máy trước khi xóa.',
+        'Hãy đồng bộ thay đổi trước khi xóa.',
       );
       return;
     }

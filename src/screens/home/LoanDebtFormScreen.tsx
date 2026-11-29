@@ -118,7 +118,7 @@ const LoanDebtFormScreen = ({ navigation, route }: Props) => {
     if (isOfflineSession && !loanDebtId) {
       if (!hasCachedWallets)
         setLoadError(
-          'Chưa có ví trên máy. Hãy mở app khi có mạng để tải ví trước.',
+          'Chưa có ví. Hãy kết nối mạng để tải ví.',
         );
       setIsLoading(false);
       return;
@@ -226,7 +226,7 @@ const LoanDebtFormScreen = ({ navigation, route }: Props) => {
         loanDebtId
           ? 'Kiểm tra số tiền gốc và ví trước khi lưu.'
           : isOfflineSession
-          ? 'Lưu trên máy; số dư chỉ đổi sau khi bạn xác nhận đồng bộ.'
+          ? 'Sẽ đồng bộ khi có mạng.'
           : 'Số dư ví sẽ thay đổi sau khi xác nhận.'
       }`,
       [
@@ -293,10 +293,10 @@ const LoanDebtFormScreen = ({ navigation, route }: Props) => {
                       !isOfflineSession,
                     );
                     Alert.alert(
-                      'Đã giữ khoản Vay/Nợ trên máy',
+                      'Đã lưu khoản Vay/Nợ',
                       isOfflineSession
-                        ? 'Khoản chưa gửi lên máy chủ. Khi có mạng, bạn sẽ xem lại rồi chọn đồng bộ.'
-                        : 'Chưa rõ máy chủ đã nhận khoản này hay chưa. Hãy đối chiếu khi có mạng; không tạo lại khoản mới.',
+                        ? 'Sẽ đồng bộ khi có mạng.'
+                        : 'Khoản này sẽ được kiểm tra khi có mạng. Đừng tạo lại khoản mới.',
                     );
                   }
                 }

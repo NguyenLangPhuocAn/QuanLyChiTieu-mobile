@@ -78,7 +78,7 @@ export default function BillBookBackup({
         setMessage(
           getUserFriendlyErrorMessage(
             reason,
-            'Chưa thực hiện được. Giữ nguyên lịch trên máy và thử lại.',
+            'Chưa thực hiện được. Lịch hiện tại vẫn được giữ, hãy thử lại.',
           ),
         );
     } finally {
@@ -130,7 +130,7 @@ export default function BillBookBackup({
     const rev = revision.current,
       chosen = preview;
     Alert.alert(
-      'Thay lịch trên máy bằng bản sao lưu?',
+      'Thay lịch hiện tại bằng bản sao lưu?',
       `${chosen.book.bills.length} lịch và ${
         chosen.book.periods.length
       } kỳ đã xử lý sẽ thay toàn bộ lịch hiện tại. ${
@@ -209,7 +209,7 @@ export default function BillBookBackup({
                 }{' '}
                 kỳ bỏ qua ·{' '}
                 {preview.plans === null
-                  ? 'giữ khoản dự kiến trên máy'
+                  ? 'giữ khoản dự kiến hiện tại'
                   : preview.plans.length + ' khoản dự kiến trong file'}
               </Text>
               {preview.book.bills.slice(0, visible).map(b => (

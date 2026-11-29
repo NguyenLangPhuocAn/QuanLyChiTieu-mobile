@@ -366,10 +366,10 @@ it('previews a loan and preserves the request after a lost reply', async () => {
   expect(button('Lưu khoản vay/nợ')).toBeUndefined();
   expect(create).toHaveBeenCalledTimes(1);
   expect(jest.mocked(Alert.alert).mock.calls.at(-1)?.[0]).toBe(
-    'Đã giữ khoản Vay/Nợ trên máy',
+    'Đã lưu khoản Vay/Nợ',
   );
   expect(jest.mocked(Alert.alert).mock.calls.at(-1)?.[1]).toContain(
-    'Chưa rõ máy chủ đã nhận',
+    'Đừng tạo lại khoản mới',
   );
   expect(firstId).toMatch(/^[a-zA-Z0-9_-]{16,64}$/);
 });
@@ -820,7 +820,7 @@ it('keeps the form and image when storing an offline receipt fails', async () =>
   await act(async () => button('Lưu giao dịch').props.onPress());
 
   expect(Alert.alert).toHaveBeenCalledWith(
-    'Chưa lưu được trên máy',
+    'Chưa lưu được',
     expect.stringContaining('Không thể lưu ảnh hóa đơn'),
   );
   expect(button('Đổi ảnh')).toBeTruthy();
@@ -862,8 +862,8 @@ it('keeps a receipt with the draft when the network fails during save', async ()
   await act(async () => button('Lưu giao dịch').props.onPress());
 
   expect(Alert.alert).toHaveBeenCalledWith(
-    'Đã giữ bản nháp ngoại tuyến',
-    expect.stringContaining('Giao dịch và ảnh đã lưu trên máy'),
+    'Đã lưu giao dịch',
+    expect.stringContaining('Sẽ đồng bộ khi có mạng'),
   );
   expect(draftVisible()).toBe(false);
   expect(enqueue).toHaveBeenCalledWith(

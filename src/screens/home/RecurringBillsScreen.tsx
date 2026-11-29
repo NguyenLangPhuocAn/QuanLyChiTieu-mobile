@@ -417,7 +417,7 @@ function RecurringBillsContent({
         outside
           ? '\nSố tiền thực tế khác dự kiến. Hãy kiểm tra trước khi xác nhận.'
           : ''
-      }\nChỉ lưu liên kết trên máy, không trừ tiền hoặc tạo giao dịch mới.`,
+      }\nChỉ lưu liên kết, không trừ tiền hoặc tạo giao dịch mới.`,
       [
         { text: 'Hủy', style: 'cancel' },
         {
@@ -445,7 +445,7 @@ function RecurringBillsContent({
       reopen ? 'Mở lại kỳ hóa đơn?' : 'Bỏ qua kỳ này?',
       `${item.bill.label} · ${dateLabel(item.dueDate)}\n${
         reopen
-          ? 'Chỉ gỡ trạng thái xử lý trên máy, không tạo, sửa hoặc xóa giao dịch. Kỳ chưa trả có thể được nhắc lại theo cài đặt.'
+          ? 'Chỉ gỡ trạng thái đã xử lý, không tạo, sửa hoặc xóa giao dịch. Kỳ chưa trả có thể được nhắc lại theo cài đặt.'
           : 'Chỉ bỏ qua kỳ này. Các kỳ tiếp theo vẫn giữ lịch.'
       }`,
       [
@@ -484,7 +484,7 @@ function RecurringBillsContent({
         current.currency,
       )} · ${dateLabel(current.date)}\n${
         current.note || 'Không có ghi chú'
-      }\nChỉ cập nhật thông tin liên kết trên máy; không tạo hoặc sửa giao dịch, không trừ tiền.`,
+      }\nChỉ cập nhật liên kết; không tạo hoặc sửa giao dịch, không trừ tiền.`,
       [
         { text: 'Hủy', style: 'cancel' },
         {

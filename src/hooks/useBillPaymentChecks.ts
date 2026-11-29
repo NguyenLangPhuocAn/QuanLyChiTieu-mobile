@@ -118,7 +118,7 @@ export function useBillPaymentChecks(
     } catch {
       if (current())
         setError(
-          'Chưa đối chiếu được với máy chủ. Không kết luận giao dịch đã xóa; liên kết được giữ nguyên. Hãy kiểm tra mạng hoặc phiên bản máy chủ rồi thử lại.',
+          'Chưa kiểm tra được. Liên kết vẫn được giữ, hãy kiểm tra mạng rồi thử lại.',
         );
     } finally {
       if (current()) {

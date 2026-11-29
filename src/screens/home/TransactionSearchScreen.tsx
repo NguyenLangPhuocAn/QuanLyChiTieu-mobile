@@ -377,7 +377,7 @@ const TransactionSearchScreen = ({ navigation, route }: Props) => {
       try {
         if (isOfflineSession) {
           if (!(await loadCached()))
-            setSearchError('Chưa có giao dịch đã tải trên máy để tìm.');
+            setSearchError('Chưa có giao dịch để tìm.');
           return;
         }
         const response = await transactionsService.getPage(token, serverQuery);

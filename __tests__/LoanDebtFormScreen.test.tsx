@@ -181,10 +181,10 @@ it('previews a new loan and retains its request id after a lost reply', async ()
   );
   expect(service.createQuickEntry).toHaveBeenCalledTimes(1);
   expect(jest.mocked(Alert.alert).mock.calls.at(-1)?.[0]).toBe(
-    'Đã giữ khoản Vay/Nợ trên máy',
+    'Đã lưu khoản Vay/Nợ',
   );
   expect(jest.mocked(Alert.alert).mock.calls.at(-1)?.[1]).toContain(
-    'Chưa rõ máy chủ đã nhận',
+    'Đừng tạo lại khoản mới',
   );
   expect(first.client_request_id).toMatch(/^[a-zA-Z0-9_-]{16,64}$/);
 });
@@ -226,6 +226,6 @@ it('uses cached wallets and queues a loan without calling the server in an offli
     false,
   );
   expect(jest.mocked(Alert.alert).mock.calls.at(-1)?.[1]).toContain(
-    'chưa gửi lên máy chủ',
+    'Sẽ đồng bộ khi có mạng',
   );
 });
