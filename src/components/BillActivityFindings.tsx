@@ -222,8 +222,7 @@ export default function BillActivityFindings({
           {error ? <Text style={styles.error}>{error}</Text> : null}
           {!visible.length ? (
             <Text style={styles.text}>
-              Chưa thấy dấu hiệu cần xem lại trong phần lịch sử đã tải, hoặc bạn
-              đã kiểm tra các cảnh báo hiện có.
+              Chưa có gì cần xem lại.
             </Text>
           ) : null}
           {visible.slice(0, limit).map(alert => renderAlert(alert, false))}

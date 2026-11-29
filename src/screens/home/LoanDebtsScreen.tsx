@@ -249,24 +249,6 @@ const LoanDebtsScreen = ({ navigation }: Props) => {
         </TouchableOpacity>
       </View>
       <ScrollView contentContainerStyle={styles.content}>
-        {cachedAt ? (
-          <View style={styles.cacheNotice}>
-            <Text style={styles.cacheNoticeTitle}>
-              Vay/Nợ đã lưu · {new Date(cachedAt).toLocaleString('vi-VN')}
-            </Text>
-            <Text style={styles.cacheNoticeText}>
-              Số còn lại và trạng thái có thể đã thay đổi. Bạn có thể sửa tên
-              người, ngày hẹn và ghi chú; kết nối mạng để đối chiếu hoặc ghi
-              thanh toán.
-            </Text>
-            <TouchableOpacity
-              accessibilityRole="button"
-              onPress={() => load(true)}
-            >
-              <Text style={styles.cacheRefresh}>Cập nhật dữ liệu</Text>
-            </TouchableOpacity>
-          </View>
-        ) : null}
         {pendingCreates.length > 0 ? (
           <View>
             <Text
@@ -295,9 +277,7 @@ const LoanDebtsScreen = ({ navigation }: Props) => {
                   {getLoanDebtTypeLabel(item.payload.type)} · {item.wallet.name}
                 </Text>
                 <Text style={styles.detail}>
-                  {item.attempts > 0
-                    ? 'Chưa rõ máy chủ đã ghi hay chưa. Khi có mạng, mở Dữ liệu và xuất nhập để đối chiếu.'
-                    : 'Chưa gửi lên máy chủ. Khi có mạng, mở Dữ liệu và xuất nhập để đối chiếu.'}
+                  Chờ đồng bộ
                 </Text>
               </View>
             ))}
@@ -458,7 +438,7 @@ const LoanDebtsScreen = ({ navigation }: Props) => {
                   </Text>
                   {pendingChanges.some(change => change.id === record.id) ? (
                     <Text style={styles.meta}>
-                      Đã sửa trên máy · chờ đối chiếu
+                      Chờ đồng bộ
                     </Text>
                   ) : null}
                 </View>

@@ -98,7 +98,7 @@ const WalletsScreen = ({ navigation, route }: Props) => {
   const showOfflineWriteNotice = () =>
     Alert.alert(
       'Cần kết nối',
-      'Chuyển tiền cần có mạng. Thêm, sửa thông tin và xóa ví có thể lưu trên máy để đối chiếu sau.',
+      'Chuyển tiền cần có mạng.',
     );
   const baseWallets = useRef<Wallet[]>([]);
   const displayWallets = useCallback(async (userId: number, base: Wallet[]) => {
@@ -275,7 +275,7 @@ const WalletsScreen = ({ navigation, route }: Props) => {
             )}`
       }\n\n${
         readOnly
-          ? 'Thay đổi sẽ lưu trên máy và hỏi lại khi có mạng.'
+          ? 'Sẽ đồng bộ khi có mạng.'
           : 'Xác nhận lưu ví.'
       }`,
       [
@@ -314,7 +314,7 @@ const WalletsScreen = ({ navigation, route }: Props) => {
                   financeRefresh.emit();
                   setIsWalletModalVisible(false);
                   Alert.alert(
-                    'Đã lưu trên máy',
+                    'Đã lưu',
                     'Thay đổi ví sẽ được xem trước khi đồng bộ. Ví mới chỉ dùng cho giao dịch sau khi đồng bộ.',
                   );
                   return;
@@ -336,8 +336,8 @@ const WalletsScreen = ({ navigation, route }: Props) => {
                     await displayWallets(userId, baseWallets.current);
                     setIsWalletModalVisible(false);
                     Alert.alert(
-                      'Đã lưu trên máy',
-                      'Chưa xác nhận máy chủ đã nhận. Thay đổi sẽ được đối chiếu khi có mạng lại.',
+                      'Đã lưu',
+                      'Sẽ đồng bộ khi có mạng.',
                     );
                     return;
                   }
@@ -360,8 +360,8 @@ const WalletsScreen = ({ navigation, route }: Props) => {
                     await displayWallets(userId, baseWallets.current);
                     setIsWalletModalVisible(false);
                     Alert.alert(
-                      'Đã lưu trên máy',
-                      'Chưa xác nhận máy chủ đã nhận. Ví sẽ được đối chiếu khi có mạng lại.',
+                      'Đã lưu',
+                      'Sẽ đồng bộ khi có mạng.',
                     );
                     return;
                   }
@@ -420,7 +420,7 @@ const WalletsScreen = ({ navigation, route }: Props) => {
                   setIsWalletModalVisible(false);
                   setEditingWallet(null);
                   Alert.alert(
-                    'Đã lưu trên máy',
+                    'Đã lưu',
                     'Xóa ví sẽ được xem trước khi đồng bộ.',
                   );
                   return;
@@ -434,8 +434,8 @@ const WalletsScreen = ({ navigation, route }: Props) => {
                   await displayWallets(userId, baseWallets.current);
                   setIsWalletModalVisible(false);
                   Alert.alert(
-                    'Đã lưu trên máy',
-                    'Chưa xác nhận máy chủ đã xóa. Hãy đối chiếu khi có mạng lại.',
+                    'Đã lưu',
+                    'Sẽ đồng bộ khi có mạng.',
                   );
                   return;
                 }
@@ -487,14 +487,6 @@ const WalletsScreen = ({ navigation, route }: Props) => {
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        {cachedAt ? (
-          <Text style={styles.cacheNotice}>
-            Dữ liệu ví trên máy · thay đổi chờ đồng bộ · cập nhật{' '}
-            {Number.isFinite(Date.parse(cachedAt))
-              ? new Date(cachedAt).toLocaleString('vi-VN')
-              : 'trước đó'}
-          </Text>
-        ) : null}
         <View style={styles.summaryCard}>
           <Text style={styles.summaryLabel}>Tổng số dư ví</Text>
           <Text style={styles.summaryBalance}>
@@ -543,12 +535,12 @@ const WalletsScreen = ({ navigation, route }: Props) => {
           <View style={styles.emptyCard}>
             <Text style={styles.emptyTitle}>
               {isOfflineSession
-                ? 'Chưa có dữ liệu ví trên máy'
+                ? 'Chưa có ví'
                 : 'Bạn chưa có ví nào'}
             </Text>
             <Text style={styles.emptyText}>
               {isOfflineSession
-                ? 'Kết nối mạng và mở danh sách ví một lần để tải dữ liệu.'
+                ? 'Hãy kết nối mạng để tải ví.'
                 : 'Tạo ví đầu tiên để bắt đầu theo dõi số dư, ngân sách và giao dịch.'}
             </Text>
             {!isOfflineSession ? (

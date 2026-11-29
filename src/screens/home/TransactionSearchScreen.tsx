@@ -377,7 +377,7 @@ const TransactionSearchScreen = ({ navigation, route }: Props) => {
       try {
         if (isOfflineSession) {
           if (!(await loadCached()))
-            setSearchError('Chưa có giao dịch đã tải trên máy để tìm.');
+            setSearchError('Chưa có giao dịch để tìm.');
           return;
         }
         const response = await transactionsService.getPage(token, serverQuery);
@@ -578,14 +578,6 @@ const TransactionSearchScreen = ({ navigation, route }: Props) => {
           />
         </View>
 
-        {cachedView ? (
-          <Text style={styles.cacheNotice}>
-            Đang tìm trong {cachedView.loadedCount} giao dịch đã tải trên máy · cập nhật{' '}
-            {Number.isFinite(Date.parse(cachedView.updatedAt))
-              ? new Date(cachedView.updatedAt).toLocaleString('vi-VN')
-              : 'trước đó'}. Kết quả có thể thiếu giao dịch chưa tải.
-          </Text>
-        ) : null}
 
         <View style={styles.summaryGrid}>
           <View

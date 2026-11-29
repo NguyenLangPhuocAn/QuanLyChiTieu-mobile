@@ -222,7 +222,7 @@ it('debounces typing and keeps the newest search when responses arrive out of or
   }
 });
 
-it('searches only cached records while offline and labels the limited result set', async () => {
+it('searches only cached records while offline without a technical caption', async () => {
   jest.useFakeTimers();
   mockOffline = true;
   jest.mocked(dashboardCache.read).mockResolvedValue({
@@ -258,8 +258,8 @@ it('searches only cached records while offline and labels the limited result set
     expect(transactionsService.getPage).not.toHaveBeenCalled();
     expect(dashboardCache.read).toHaveBeenCalledWith(7);
     expect(renderer.root.findAllByType(Text).some(node =>
-      String(node.props.children).includes('Kết quả có thể thiếu giao dịch chưa tải'),
-    )).toBe(true);
+      String(node.props.children).includes('giao dịch đã tải trên máy'),
+    )).toBe(false);
     await act(() => renderer.root.findByProps({ placeholder: 'Tìm theo ghi chú' }).props.onChangeText('ca phe'));
     await act(async () => jest.advanceTimersByTimeAsync(250));
     expect(renderer.root.findAllByProps({ children: 'Cà phê QA' }).length).toBeGreaterThan(0);

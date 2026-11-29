@@ -590,14 +590,14 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
           if (!cached || showIndicator) {
             Alert.alert(
               cached
-                ? 'Đang dùng dữ liệu trên máy'
+                ? 'Không có kết nối mạng'
                 : freshReferences || references
                 ? 'Dữ liệu tải chưa đủ'
                 : 'Không tải được dữ liệu',
               cached
-                ? 'Không kết nối được máy chủ. Ứng dụng đang hiển thị bản dữ liệu gần nhất trên thiết bị.'
+                ? 'Bạn vẫn có thể ghi thu chi bình thường.'
                 : freshReferences || references
-                ? 'Có thể chọn ví và danh mục đã tải để ghi Thu/Chi. Lịch sử và số dư có thể chưa đủ dữ liệu.'
+                ? 'Bạn vẫn có thể ghi thu chi bình thường.'
                 : getUserFriendlyErrorMessage(error, 'Không thể tải dữ liệu.'),
             );
           }
@@ -1834,8 +1834,8 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
             } và đánh dấu kỳ ${formatShortDate(billPayment.dueDate)} đã trả.${
               receiptUploadFailed
                 ? receiptQueued
-                  ? ' Ảnh đã giữ trên máy để tải lên sau khi bạn xác nhận đồng bộ.'
-                  : ' Ảnh chưa giữ được trên máy; hãy thêm lại trong lịch sử.'
+                  ? ' Ảnh sẽ được tải lên khi có mạng.'
+                  : ' Ảnh chưa lưu được; hãy thêm lại trong lịch sử.'
                 : ''
             }`,
           );
@@ -1895,7 +1895,7 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
                 : ''
             }\n${
               isOfflineSession
-                ? 'Lưu trên máy; số dư chỉ đổi sau khi bạn xác nhận đồng bộ.'
+                ? 'Sẽ đồng bộ khi có mạng.'
                 : 'Xác nhận sẽ thay đổi số dư ví.'
             }`,
             [
@@ -1944,7 +1944,7 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
               );
             } catch (storageError) {
               Alert.alert(
-                'Chưa lưu được trên máy',
+                'Chưa lưu được',
                 getUserFriendlyErrorMessage(
                   storageError,
                   'Giữ form và thử lại.',
@@ -1955,10 +1955,10 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
             setIsModalVisible(false);
             resetTransactionForm();
             Alert.alert(
-              'Đã giữ khoản Vay/Nợ trên máy',
+              'Đã lưu khoản Vay/Nợ',
               isOfflineSession
-                ? 'Khoản chưa gửi lên máy chủ. Khi có mạng, bạn sẽ xem lại rồi chọn đồng bộ.'
-                : 'Chưa rõ máy chủ đã nhận khoản này hay chưa. Hãy đối chiếu khi có mạng; không tạo lại khoản mới.',
+                ? 'Sẽ đồng bộ khi có mạng.'
+                : 'Khoản này sẽ được kiểm tra khi có mạng. Đừng tạo lại khoản mới.',
             );
             return;
           }
@@ -2079,7 +2079,7 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
             );
           } catch (storageError) {
             Alert.alert(
-              'Chưa lưu được trên máy',
+              'Chưa lưu được',
               getUserFriendlyErrorMessage(storageError, 'Giữ form và thử lại.'),
             );
             return;
@@ -2098,10 +2098,10 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
           setIsModalVisible(false);
           resetTransactionForm();
           Alert.alert(
-            'Đã giữ bản nháp ngoại tuyến',
+            'Đã lưu giao dịch',
             receiptFile
-              ? 'Giao dịch và ảnh đã lưu trên máy. Khi có mạng, bạn sẽ xem lại và xác nhận đồng bộ cả hai.'
-              : 'Khi có mạng, bạn sẽ xem lại và xác nhận trước khi đồng bộ. Bản nháp chưa làm thay đổi số dư.',
+              ? 'Sẽ đồng bộ khi có mạng.'
+              : 'Sẽ đồng bộ khi có mạng.',
           );
           return;
         }
@@ -2149,7 +2149,7 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
       if (receiptUploadFailed && !receiptQueued) {
         Alert.alert(
           'Giao dịch đã lưu, ảnh chưa lưu',
-          'Giao dịch đã có trên máy chủ nhưng ảnh chưa giữ được trên máy. Hãy thử lưu lại với ảnh đang chọn; app sẽ dùng lại mã giao dịch này.',
+          'Giao dịch đã được lưu nhưng ảnh thì chưa. Hãy thử lưu lại với ảnh đang chọn.',
         );
         return;
       }
@@ -2176,8 +2176,8 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
         Alert.alert(
           'Giao dịch đã được lưu',
           receiptQueued
-            ? 'Ảnh đã giữ trên máy và sẽ được tải lên sau khi bạn xác nhận đồng bộ. Giao dịch tiền sẽ không tạo lại.'
-            : 'Ảnh chưa lưu được trên máy. Bạn cần thêm lại ảnh trong lịch sử giao dịch.',
+            ? 'Ảnh sẽ được tải lên khi có mạng.'
+            : 'Ảnh chưa lưu được. Bạn cần thêm lại ảnh trong lịch sử giao dịch.',
         );
       }
     });
@@ -2235,7 +2235,7 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
     <SafeAreaView style={styles.container}>
       {isOfflineSession ? (
         <Text accessibilityLiveRegion="polite" style={styles.offlineBanner}>
-          Chế độ trên máy · Thay đổi giao dịch sẽ chờ đồng bộ khi kết nối lại.
+          Đang ngoại tuyến
         </Text>
       ) : null}
       <View style={styles.content}>{renderContent()}</View>

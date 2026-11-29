@@ -100,8 +100,7 @@ it('keeps new local loans in a separate pending section even while filtering pai
   ).toBeGreaterThan(0);
   expect(
     renderer.root.findAllByProps({
-      children:
-        'Chưa rõ máy chủ đã ghi hay chưa. Khi có mạng, mở Dữ liệu và xuất nhập để đối chiếu.',
+      children: 'Chờ đồng bộ',
     }).length,
   ).toBeGreaterThan(0);
 });

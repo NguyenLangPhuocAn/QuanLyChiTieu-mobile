@@ -252,7 +252,7 @@ const AuthController = ({
           else if (userRef.current) setIsOfflineSession(true);
           else
             setSessionRestoreError(
-              'Chưa kết nối được máy chủ để tải tài khoản. Kiểm tra mạng rồi thử lại.',
+              'Không kết nối được. Kiểm tra mạng rồi thử lại.',
             );
         }
       } finally {
@@ -316,7 +316,7 @@ const AuthController = ({
         else if (userRef.current) setIsOfflineSession(true);
         else
           setSessionRestoreError(
-            'Chưa kết nối được máy chủ để tải tài khoản. Kiểm tra mạng rồi thử lại.',
+            'Không kết nối được. Kiểm tra mạng rồi thử lại.',
           );
       }
       return false;

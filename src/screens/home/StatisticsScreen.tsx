@@ -1496,7 +1496,7 @@ const StatisticsScreen = ({ navigation, route }: Props) => {
         ) {
           Alert.alert(
             'Chưa gửi báo cáo',
-            'Máy chủ chưa xác nhận gửi email. Bạn có thể tải Excel về máy.',
+            'Chưa gửi được email. Bạn có thể tải Excel về máy.',
           );
           return;
         }
@@ -1524,8 +1524,8 @@ const StatisticsScreen = ({ navigation, route }: Props) => {
         <View style={styles.content}>
           <Text style={styles.headerMeta}>
             {cacheChecked
-              ? 'Chưa có giao dịch đã tải trên máy để tính thống kê. Hãy kết nối và mở Tổng quan một lần.'
-              : 'Đang đọc dữ liệu trên máy…'}
+              ? 'Chưa có dữ liệu thống kê. Hãy kết nối mạng để tải.'
+              : 'Đang tải…'}
           </Text>
         </View>
       </View>
@@ -1563,22 +1563,15 @@ const StatisticsScreen = ({ navigation, route }: Props) => {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        {!apiStats && (isOfflineSession || !canUseApiStats || !!statsError) ? (
+        {!apiStats &&
+        (isOfflineSession || !canUseApiStats || !!statsError) &&
+        cacheInfo &&
+        (!Number.isFinite(Date.parse(cacheInfo.updatedAt)) ||
+          Date.now() - Date.parse(cacheInfo.updatedAt) >
+            24 * 60 * 60 * 1000) ? (
           <View style={styles.filterCard}>
             <Text style={styles.headerMeta}>
-              {cacheInfo
-                ? `Thống kê từ ${cacheInfo.count} giao dịch đã tải trên máy · cập nhật ${
-                    Number.isFinite(Date.parse(cacheInfo.updatedAt))
-                      ? new Date(cacheInfo.updatedAt).toLocaleString('vi-VN')
-                      : 'không rõ thời điểm'
-                  }. Có thể thiếu giao dịch chưa tải hoặc chưa đồng bộ.`
-                : 'Thống kê chỉ từ dữ liệu đang có trong phiên này; chưa có bản lưu để xác nhận đủ giao dịch.'}
-              {cacheInfo &&
-              (!Number.isFinite(Date.parse(cacheInfo.updatedAt)) ||
-                Date.now() - Date.parse(cacheInfo.updatedAt) >
-                  24 * 60 * 60 * 1000)
-                ? ' Dữ liệu đã cũ, hãy kết nối và làm mới.'
-                : ''}
+              Dữ liệu đã cũ, hãy kết nối mạng để cập nhật.
             </Text>
           </View>
         ) : null}

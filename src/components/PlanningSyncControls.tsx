@@ -98,7 +98,7 @@ export default function PlanningSyncControls({
         setMessage(
           getUserFriendlyErrorMessage(
             e,
-            'Chưa đồng bộ được. Lịch trên máy được giữ nguyên.',
+            'Chưa đồng bộ được. Lịch hiện tại vẫn được giữ.',
           ),
         );
     } finally {
@@ -121,11 +121,11 @@ export default function PlanningSyncControls({
       rev = generation.current;
     Alert.alert(
       source === 'local'
-        ? 'Dùng bản lịch trên máy?'
+        ? 'Dùng lịch trên điện thoại này?'
         : 'Nhận bản lịch từ tài khoản?',
       source === 'local'
-        ? 'Bản trên máy sẽ thay bản lịch trên tài khoản. Các thiết bị đã bật đồng bộ sẽ nhận bản này. Không tạo giao dịch hoặc đổi số dư.'
-        : 'Bản tài khoản sẽ thay lịch hóa đơn và khoản dự kiến trên máy. Lịch mới nhận chưa tự bật nhắc. Không tạo giao dịch hoặc đổi số dư.',
+        ? 'Lịch trên điện thoại này sẽ thay lịch trong tài khoản và được gửi tới các thiết bị đã bật đồng bộ.'
+        : 'Lịch trong tài khoản sẽ thay lịch trên điện thoại này. Lịch mới nhận chưa tự bật nhắc.',
       [
         { text: 'Hủy', style: 'cancel' },
         {
@@ -191,9 +191,9 @@ export default function PlanningSyncControls({
           ? 'Hai thiết bị cùng sửa. Dữ liệu được giữ lại để bạn chọn.'
           : status?.enabled
           ? pending
-            ? 'Có thay đổi đang chờ đồng bộ. Giữ trên máy khi mất mạng.'
-            : 'Đã đồng bộ lịch. Tự cập nhật khi app đang mở và có mạng.'
-          : 'Lịch hóa đơn và khoản dự kiến hiện lưu trên máy. Bật đồng bộ để dùng chung giữa thiết bị.'}
+            ? 'Có thay đổi chờ đồng bộ.'
+            : 'Đã đồng bộ lịch.'
+          : 'Bật đồng bộ để dùng lịch trên nhiều thiết bị.'}
       </Text>
       {preview && (
         <View style={styles.preview}>
@@ -228,8 +228,8 @@ export default function PlanningSyncControls({
           <ActionButton
             label={
               preview.cloud.snapshot
-                ? 'Giữ bản trên máy'
-                : 'Bật đồng bộ bản trên máy'
+                ? 'Giữ lịch trên điện thoại'
+                : 'Bật đồng bộ'
             }
             onPress={() => confirm('local')}
             secondary={!!preview.cloud.snapshot}

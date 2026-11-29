@@ -101,7 +101,7 @@ it('keeps an offline metadata edit locally and blocks payment', async () => {
   await act(async () => inputs[0].props.onChangeText('Khoản vay của Lan'));
   await act(async () =>
     renderer.root
-      .findByProps({ accessibilityLabel: 'Lưu thông tin vay nợ trên máy' })
+      .findByProps({ accessibilityLabel: 'Lưu thông tin vay nợ' })
       .props.onPress(),
   );
   expect(offlineLoanDebtQueue.update).toHaveBeenCalledWith(

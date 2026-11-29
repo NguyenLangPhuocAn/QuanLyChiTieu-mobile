@@ -395,21 +395,21 @@ const FinancialCenterScreen = ({ navigation, route }: Props) => {
           <View style={styles.loadingCard}>
             <ActivityIndicator color={Colors.primary} />
             <Text style={styles.muted}>
-              Đang đọc dữ liệu gần nhất trên máy…
+              Đang tải…
             </Text>
           </View>
         ) : !cache ? (
           <View style={styles.warningCard}>
             <AlertTriangle size={21} color="#9A5A00" />
             <Text style={styles.warningText}>
-              Chưa có dữ liệu gần nhất. Quay lại Tổng quan và làm mới một lần.
+              Chưa có dữ liệu. Hãy kết nối mạng để tải.
             </Text>
           </View>
         ) : !cache.wallets.some(wallet => wallet.currency === currency) ? (
           <View style={styles.warningCard}>
             <AlertTriangle size={21} color="#9A5A00" />
             <Text style={styles.warningText}>
-              Chưa có dữ liệu ví cùng tiền tệ trên máy để tính mức chi hôm nay.
+              Chưa có ví cùng tiền tệ để tính mức chi hôm nay.
             </Text>
           </View>
         ) : null}
@@ -420,13 +420,6 @@ const FinancialCenterScreen = ({ navigation, route }: Props) => {
             <HeartPulse size={23} color={Colors.white} />
           </View>
           <Text style={styles.heroLabel}>Có thể chi hôm nay</Text>
-          <Text style={styles.heroText}>
-            Dữ liệu trên máy cập nhật{' '}
-            {Number.isFinite(Date.parse(cache.updatedAt))
-              ? new Date(cache.updatedAt).toLocaleString('vi-VN')
-              : 'không rõ thời điểm'}
-            . Có thể thiếu giao dịch chưa tải hoặc chưa đồng bộ.
-          </Text>
           {(!Number.isFinite(Date.parse(cache.updatedAt)) ||
             Date.now() - Date.parse(cache.updatedAt) > 24 * 60 * 60 * 1000) && (
             <Text accessibilityRole="alert" style={styles.heroWarning}>
@@ -945,7 +938,7 @@ const FinancialCenterScreen = ({ navigation, route }: Props) => {
             <View style={styles.sectionCopy}>
               <Text style={styles.sectionTitle}>Tìm bằng câu tự nhiên</Text>
               <Text style={styles.sectionMeta}>
-                Xử lý trên máy và cho xem bộ lọc trước khi mở kết quả
+                Gõ câu như "ăn uống tháng này" để tìm nhanh
               </Text>
             </View>
           </View>

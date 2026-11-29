@@ -78,7 +78,7 @@ export default function BillBookBackup({
         setMessage(
           getUserFriendlyErrorMessage(
             reason,
-            'Chưa thực hiện được. Giữ nguyên lịch trên máy và thử lại.',
+            'Chưa thực hiện được. Lịch hiện tại vẫn được giữ, hãy thử lại.',
           ),
         );
     } finally {
@@ -130,7 +130,7 @@ export default function BillBookBackup({
     const rev = revision.current,
       chosen = preview;
     Alert.alert(
-      'Thay lịch trên máy bằng bản sao lưu?',
+      'Thay lịch hiện tại bằng bản sao lưu?',
       `${chosen.book.bills.length} lịch và ${
         chosen.book.periods.length
       } kỳ đã xử lý sẽ thay toàn bộ lịch hiện tại. ${
@@ -174,9 +174,7 @@ export default function BillBookBackup({
         <>
           <Text style={styles.title}>Sao lưu lịch và khoản dự kiến</Text>
           <Text style={styles.text}>
-            File thường, không cần mật khẩu. Lưu và khôi phục ngay trên máy,
-            không cần mạng. Gồm lịch hóa đơn và thu/chi dự kiến. Chọn file sẽ tự
-            hiện bản xem trước.
+            Lưu hoặc khôi phục lịch hóa đơn và thu/chi dự kiến bằng file.
           </Text>
           <ActionButton
             label="Lưu file lịch"
@@ -211,7 +209,7 @@ export default function BillBookBackup({
                 }{' '}
                 kỳ bỏ qua ·{' '}
                 {preview.plans === null
-                  ? 'giữ khoản dự kiến trên máy'
+                  ? 'giữ khoản dự kiến hiện tại'
                   : preview.plans.length + ' khoản dự kiến trong file'}
               </Text>
               {preview.book.bills.slice(0, visible).map(b => (

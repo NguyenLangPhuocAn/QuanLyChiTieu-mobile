@@ -882,7 +882,7 @@ const HistoryScreen = ({
         if (editReceiptFile) {
           Alert.alert(
             'Ảnh chưa lưu được offline',
-            'Hãy nối mạng để tải ảnh hóa đơn mới. Các thông tin khác vẫn có thể sửa trên máy.',
+            'Hãy kết nối mạng để tải ảnh hóa đơn mới.',
           );
           return;
         }
@@ -894,21 +894,21 @@ const HistoryScreen = ({
           );
         if (!base) {
           Alert.alert(
-            'Chưa đủ dữ liệu trên máy',
+            'Chưa đủ dữ liệu',
             'Mở giao dịch khi có mạng một lần rồi thử lại.',
           );
           return;
         }
         Alert.alert(
-          'Lưu sửa đổi trên máy?',
+          'Lưu sửa đổi?',
           `${category.type === 'INCOME' ? 'Thu +' : 'Chi -'}${formatCurrency(
             Number(plainAmount),
             selectedEditWallet?.currency ?? preferredCurrency,
-          )}\nDữ liệu chưa đổi trên máy chủ cho đến khi bạn chọn đồng bộ.`,
+          )}\nSẽ đồng bộ khi có mạng.`,
           [
             { text: 'Xem lại', style: 'cancel' },
             {
-              text: 'Lưu trên máy',
+              text: 'Lưu',
               onPress: () => {
                 offlineTransactionChanges
                   .upsert(user.id, base, 'UPDATE', updatePayload)
@@ -930,7 +930,7 @@ const HistoryScreen = ({
       if (!token) {
         Alert.alert(
           'Chưa đăng nhập',
-          'Giao dịch trên máy đã được giữ; hãy kết nối lại để cập nhật máy chủ.',
+          'Đã lưu. Sẽ đồng bộ khi có mạng.',
         );
         return;
       }
@@ -1012,12 +1012,12 @@ const HistoryScreen = ({
     if (offline) {
       if (!user?.id) return;
       Alert.alert(
-        'Xóa giao dịch trên máy?',
-        'Giao dịch sẽ ẩn trên máy. Dữ liệu máy chủ chỉ đổi sau khi bạn chọn đồng bộ.',
+        'Xóa giao dịch?',
+        'Giao dịch sẽ được xóa khi có mạng.',
         [
           { text: 'Hủy', style: 'cancel' },
           {
-            text: 'Xóa trên máy',
+            text: 'Xóa',
             style: 'destructive',
             onPress: () => {
               dashboardCache
@@ -1026,7 +1026,7 @@ const HistoryScreen = ({
                   const base =
                     originalRows.current.get(transactionId) ??
                     cache?.transactions.find(item => item.id === transactionId);
-                  if (!base) throw Error('Chưa có giao dịch gốc trên máy.');
+                  if (!base) throw Error('Không tìm thấy giao dịch.');
                   return offlineTransactionChanges.upsert(
                     user.id,
                     base,
@@ -1051,7 +1051,7 @@ const HistoryScreen = ({
     if (!token) {
       Alert.alert(
         'Chưa đăng nhập',
-        'Hãy kết nối lại để xóa giao dịch trên máy chủ.',
+        'Hãy kết nối mạng để xóa giao dịch.',
       );
       return;
     }
@@ -1111,18 +1111,6 @@ const HistoryScreen = ({
           </View>
         </View>
 
-        {cachedView ? (
-          <Text style={styles.offlineNotice}>
-            Dữ liệu trên máy · {cachedView.count} giao dịch đã tải. Thay đổi khi
-            mất mạng sẽ chờ bạn chọn đồng bộ.
-          </Text>
-        ) : null}
-        {offlineChanges.length ? (
-          <Text style={styles.offlineNotice}>
-            {offlineChanges.length} giao dịch sửa/xóa trên máy đang chờ. Tổng
-            thu/chi bên dưới vẫn theo dữ liệu máy chủ.
-          </Text>
-        ) : null}
 
         {!loadError && !cachedView ? (
           <View style={styles.summaryRow}>

@@ -256,8 +256,7 @@ export default function MoneyCalendarScreen({ navigation }: Props) {
         keyboardShouldPersistTaps="handled"
       >
         <Text style={s.muted}>
-          30 ngày tới · {currency}. Dự kiến từ số dư đã tải và các lịch bạn đã
-          xác nhận.
+          30 ngày tới · {currency}
         </Text>
         {loading && <ActivityIndicator color="#FF8800" />}
         {!!(error || calculated.error) && (
@@ -272,14 +271,6 @@ export default function MoneyCalendarScreen({ navigation }: Props) {
           <>
             <View style={s.hero}>
               <Text style={s.label}>Chi an toàn mỗi ngày</Text>
-              <Text style={s.muted}>
-                Dữ liệu ví trên máy cập nhật{' '}
-                {data?.cache.updatedAt &&
-                Number.isFinite(Date.parse(data.cache.updatedAt))
-                  ? new Date(data.cache.updatedAt).toLocaleString('vi-VN')
-                  : 'không rõ thời điểm'}
-                . Kết quả có thể thiếu giao dịch chưa tải hoặc chưa đồng bộ.
-              </Text>
               {(!data?.cache.updatedAt ||
                 !Number.isFinite(Date.parse(data.cache.updatedAt)) ||
                 Date.now() - Date.parse(data.cache.updatedAt) > 24 * 60 * 60 * 1000) && (
@@ -332,17 +323,8 @@ export default function MoneyCalendarScreen({ navigation }: Props) {
                     ngân sách từng danh mục.
                   </Text>
                   <Text style={s.muted}>
-                    Hóa đơn biến động dùng mức tối đa. Khoản đã chi nhưng chưa
-                    liên kết hóa đơn vẫn được dành tiền; bản chờ có thể đã được
-                    server nhận nên cách tính này thận trọng.
-                  </Text>
-                  <Text style={s.muted}>
-                    Số liệu trên máy:{' '}
-                    {data?.cache.updatedAt
-                      ? new Date(data.cache.updatedAt).toLocaleString('vi-VN')
-                      : 'chưa rõ thời điểm'}
-                    . Mức tham khảo, chưa tính các khoản bạn chưa ghi hoặc chưa
-                    đặt lịch.
+                    Hóa đơn biến động dùng mức tối đa. Đây là mức tham khảo,
+                    chưa tính các khoản bạn chưa ghi hoặc chưa đặt lịch.
                   </Text>
                 </>
               )}

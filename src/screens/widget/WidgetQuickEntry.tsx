@@ -701,7 +701,7 @@ function Panel({ entryUrl }: Props) {
             <>
               {!error && <ActivityIndicator color="#FF8800" />}
               <Text style={s.muted}>
-                {error || 'Đang mở dữ liệu trên máy…'}
+                {error || 'Đang mở…'}
               </Text>
               {!!error &&
                 button('Thử lại', () => setLoadRevision(value => value + 1))}

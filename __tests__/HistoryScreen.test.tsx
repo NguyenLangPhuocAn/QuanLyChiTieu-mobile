@@ -100,10 +100,10 @@ it('keeps an edit on device when connectivity disappears after history loaded', 
     await renderer.root.findByProps({ accessibilityLabel: 'Lưu giao dịch đang sửa' }).props.onPress();
   });
   expect(service.update).not.toHaveBeenCalled();
-  const review = alert.mock.calls.find(call => call[0] === 'Lưu sửa đổi trên máy?');
+  const review = alert.mock.calls.find(call => call[0] === 'Lưu sửa đổi?');
   expect(review).toBeDefined();
   await act(async () => {
-    await review?.[2]?.find(button => button.text === 'Lưu trên máy')?.onPress?.();
+    await review?.[2]?.find(button => button.text === 'Lưu')?.onPress?.();
   });
   expect(offlineTransactionChanges.upsert).toHaveBeenCalledWith(
     99,
@@ -120,10 +120,10 @@ it('keeps a deletion on device when connectivity disappears after history loaded
     await renderer.root.findByProps({ accessibilityLabel: 'Xóa giao dịch đang sửa' }).props.onPress();
   });
   expect(service.remove).not.toHaveBeenCalled();
-  const review = alert.mock.calls.find(call => call[0] === 'Xóa giao dịch trên máy?');
+  const review = alert.mock.calls.find(call => call[0] === 'Xóa giao dịch?');
   expect(review).toBeDefined();
   await act(async () => {
-    await review?.[2]?.find(button => button.text === 'Xóa trên máy')?.onPress?.();
+    await review?.[2]?.find(button => button.text === 'Xóa')?.onPress?.();
   });
   expect(offlineTransactionChanges.upsert).toHaveBeenCalledWith(
     99,

@@ -239,7 +239,7 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
       if (!pendingLoaded || pendingChange) {
         Alert.alert(
           'Chưa thể thanh toán',
-          'Hãy đối chiếu thay đổi Vay/Nợ trên máy trước.',
+          'Hãy đồng bộ thay đổi Vay/Nợ trước.',
         );
         return;
       }
@@ -320,7 +320,7 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
       if (!user?.id || !pendingLoaded || !metadataName.trim()) {
         Alert.alert(
           'Thiếu thông tin',
-          'Hãy nhập tên người và kiểm tra dữ liệu trên máy.',
+          'Hãy nhập tên người.',
         );
         return;
       }
@@ -334,7 +334,7 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
         await offlineLoanDebtQueue.update(user.id, record, payload);
         setMetadataVisible(false);
         Alert.alert(
-          'Đã lưu trên máy',
+          'Đã lưu',
           'Thay đổi sẽ được xem trước khi có mạng lại.',
         );
       } catch (error) {
@@ -390,7 +390,7 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
             onPress={() => {
               if (!pendingLoaded) {
                 Alert.alert(
-                  'Chưa đọc được dữ liệu trên máy',
+                  'Chưa đọc được dữ liệu',
                   'Hãy mở lại khoản Vay/Nợ trước khi sửa.',
                 );
                 return;
@@ -401,8 +401,8 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
                   pendingChange?.status === 'NEEDS_REVIEW'
                 ) {
                   Alert.alert(
-                    'Cần đối chiếu',
-                    'Khoản này đã được thử gửi. Hãy xem bản máy chủ trước khi sửa tiếp.',
+                    'Đang chờ đồng bộ',
+                    'Khoản này đang chờ đồng bộ. Hãy kết nối mạng trước khi sửa tiếp.',
                   );
                   return;
                 }
@@ -432,20 +432,6 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
         </View>
       </View>
       <ScrollView contentContainerStyle={styles.content}>
-        {cachedAt ? (
-          <View style={styles.cacheNotice}>
-            <Text style={styles.cacheNoticeTitle}>
-              Dữ liệu đã lưu · {new Date(cachedAt).toLocaleString('vi-VN')}
-            </Text>
-            <Text style={styles.cacheNoticeText}>
-              Số còn lại và lịch sử có thể đã thay đổi. Kết nối mạng để ghi hoặc
-              xóa thanh toán.
-            </Text>
-            <TouchableOpacity accessibilityRole="button" onPress={load}>
-              <Text style={styles.cacheRefresh}>Cập nhật dữ liệu</Text>
-            </TouchableOpacity>
-          </View>
-        ) : null}
         {loadError ? (
           <TouchableOpacity
             accessibilityRole="button"
@@ -484,7 +470,7 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
             </Text>
           ) : null}
           {pendingChange ? (
-            <Text style={styles.heroMeta}>Chờ đối chiếu</Text>
+            <Text style={styles.heroMeta}>Chờ đồng bộ</Text>
           ) : null}
         </View>
         <View style={styles.progressCard}>
@@ -648,10 +634,10 @@ const LoanDebtDetailScreen = ({ navigation, route }: Props) => {
                 disabled={saving}
                 onPress={saveMetadata}
                 accessibilityRole="button"
-                accessibilityLabel="Lưu thông tin vay nợ trên máy"
+                accessibilityLabel="Lưu thông tin vay nợ"
               >
                 <Text style={styles.primaryText}>
-                  {saving ? 'Đang lưu...' : 'Lưu trên máy'}
+                  {saving ? 'Đang lưu...' : 'Lưu'}
                 </Text>
               </TouchableOpacity>
             </ScrollView>

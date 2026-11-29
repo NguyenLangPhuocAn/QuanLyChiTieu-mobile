@@ -112,11 +112,11 @@ const FinancialInboxScreen = ({ navigation }: Props) => {
       id: item.id,
       source: 'OFFLINE',
       status: item.status === 'NEEDS_REVIEW' ? 'REVIEW' : 'READY',
-      title: item.payload.note || 'Giao dịch ngoại tuyến',
+      title: item.payload.note || 'Giao dịch',
       detail:
         item.status === 'NEEDS_REVIEW'
           ? item.lastError || 'Cần kiểm tra trước khi gửi lại'
-          : 'Chờ máy chủ xác nhận; chưa đổi số dư',
+          : 'Chờ đồng bộ',
       amount: Number(item.payload.amount),
       type: item.payload.type,
       currency: user?.currency_default ?? 'VND',
