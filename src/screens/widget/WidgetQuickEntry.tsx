@@ -19,6 +19,7 @@ import DateTimePicker, {
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { AuthProvider, useAuth } from '../../context/AuthContext';
 import HomeWidgetSession from '../../components/HomeWidgetSession';
+import LoanReminderSession from '../../components/LoanReminderSession';
 import WidgetCategoryPicker from '../../components/WidgetCategoryPicker';
 import CategoryIcon from '../../components/CategoryIcon';
 import OfflineSessionSync from '../../components/OfflineSessionSync';
@@ -704,9 +705,7 @@ function Panel({ entryUrl }: Props) {
           {!ready ? (
             <>
               {!error && <ActivityIndicator color="#FF8800" />}
-              <Text style={s.muted}>
-                {error || 'Đang mở…'}
-              </Text>
+              <Text style={s.muted}>{error || 'Đang mở…'}</Text>
               {!!error &&
                 button('Thử lại', () => setLoadRevision(value => value + 1))}
               {!!error &&
@@ -1138,6 +1137,7 @@ export default function WidgetQuickEntry(props: Props) {
   return (
     <AuthProvider>
       <HomeWidgetSession />
+      <LoanReminderSession />
       <WidgetSync />
       <Panel {...props} />
     </AuthProvider>

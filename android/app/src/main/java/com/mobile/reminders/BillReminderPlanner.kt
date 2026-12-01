@@ -19,6 +19,7 @@ object BillReminderPlanner {
   val leads = listOf(3, 1, 0)
 
   fun due(bill: ReminderBill, index: Long): LocalDate = when (bill.cycle) {
+    "ONCE" -> { require(index == 0L); bill.anchor }
     "WEEKLY" -> bill.anchor.plusWeeks(index)
     "MONTHLY" -> bill.anchor.plusMonths(index)
     "QUARTERLY" -> bill.anchor.plusMonths(index * 3)
@@ -32,13 +33,15 @@ object BillReminderPlanner {
     val result = mutableListOf<ReminderEntry>()
     // Domain storage supports anchors from 2000 onward; bounded even for weekly histories.
     val start = maxOf(0L, when (bill.cycle) {
+      "ONCE" -> 0L
       "WEEKLY" -> ChronoUnit.WEEKS.between(bill.anchor, from) - 1
       "MONTHLY" -> ChronoUnit.MONTHS.between(YearMonth.from(bill.anchor), YearMonth.from(from)) - 1
       "QUARTERLY" -> ChronoUnit.MONTHS.between(YearMonth.from(bill.anchor), YearMonth.from(from)) / 3 - 1
       "YEARLY" -> (from.year - bill.anchor.year).toLong() - 1
       else -> error("Invalid bill cycle")
     })
-    for (index in start..11000L) {
+    val indices = if (bill.cycle == "ONCE") 0L..0L else start..11000L
+    for (index in indices) {
       val date = due(bill, index)
       if (date.isAfter(to.plusDays(3))) break
       if (date.isBefore(bill.startDate)) continue
@@ -56,7 +59,8 @@ object BillReminderPlanner {
     now: Long, zone: ZoneId, hour: Int, minute: Int,
   ): ReminderBatch? {
     val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
-    val grouped = entries(bills, handled, today, today.plusDays(370))
+    val horizon = maxOf(today.plusDays(370), bills.filter { it.cycle == "ONCE" }.maxOfOrNull { it.anchor } ?: today)
+    val grouped = entries(bills, handled, today, horizon)
       .filter { it.key !in sent }.groupBy { it.day }.toSortedMap()
     val first = grouped.entries.firstOrNull() ?: return null
     val scheduled = first.key.atTime(LocalTime.of(hour, minute)).atZone(zone).toInstant().toEpochMilli()

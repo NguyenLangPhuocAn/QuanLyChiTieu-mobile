@@ -1,6 +1,10 @@
 import { Linking } from 'react-native';
 import { createBillReminderLinking } from '../src/services/billReminderLinking';
 import { billReminder } from '../src/native/billReminder';
+import { loanReminder } from '../src/native/loanReminder';
+jest.mock('../src/native/loanReminder', () => ({
+  loanReminder: { isSupported: true, validatedLink: jest.fn() },
+}));
 import { homeWidget } from '../src/native/homeWidget';
 jest.mock('../src/native/homeWidget', () => ({
   homeWidget: { validateLink: jest.fn() },
@@ -14,6 +18,45 @@ const widgetUrl =
 afterEach(() => {
   jest.restoreAllMocks();
   jest.clearAllMocks();
+});
+it('opens the loan list only after native scope validation, including cold start', async () => {
+  const url = 'quanlychitieu://loans?scope=current&reminderDate=2026-12-10';
+  jest.spyOn(Linking, 'getInitialURL').mockResolvedValue(url);
+  jest
+    .mocked(loanReminder.validatedLink)
+    .mockResolvedValueOnce('quanlychitieu://loans');
+  expect(await createBillReminderLinking(scope).getInitialURL!()).toBe(
+    'quanlychitieu://loans',
+  );
+  expect(loanReminder.validatedLink).toHaveBeenCalledWith(scope, url);
+  jest.mocked(loanReminder.validatedLink).mockResolvedValueOnce(null);
+  expect(await createBillReminderLinking(scope).getInitialURL!()).toBeNull();
+  expect(billReminder.validatedLink).not.toHaveBeenCalled();
+});
+it('drops a loan link once its navigation subscription is closed', async () => {
+  let event!: (value: { url: string }) => void;
+  jest.spyOn(Linking, 'addEventListener').mockImplementation((_, listener) => {
+    event = listener;
+    return { remove: jest.fn() } as unknown as ReturnType<
+      typeof Linking.addEventListener
+    >;
+  });
+  let resolve!: (value: string) => void;
+  jest.mocked(loanReminder.validatedLink).mockImplementationOnce(
+    () =>
+      new Promise(done => {
+        resolve = done;
+      }),
+  );
+  const listener = jest.fn();
+  const unsubscribe = createBillReminderLinking(scope).subscribe!(
+    listener,
+  ) as () => void;
+  event({ url: 'quanlychitieu://loans?scope=current' });
+  unsubscribe();
+  resolve('quanlychitieu://loans');
+  await Promise.resolve();
+  expect(listener).not.toHaveBeenCalled();
 });
 it('restores a valid initial notification link after JS starts', async () => {
   jest

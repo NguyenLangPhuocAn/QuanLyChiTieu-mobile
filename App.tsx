@@ -6,6 +6,7 @@ import { AuthProvider, useAuth } from './src/context/AuthContext';
 import { FinanceProvider } from './src/context/FinanceContext';
 import AppUpdateManager from './src/components/AppUpdateManager';
 import BillReminderSession from './src/components/BillReminderSession';
+import LoanReminderSession from './src/components/LoanReminderSession';
 import OfflineSessionSync from './src/components/OfflineSessionSync';
 import HomeWidgetSession from './src/components/HomeWidgetSession';
 import PlanningSyncSession from './src/components/PlanningSyncSession';
@@ -16,6 +17,7 @@ const AccountWorkspace = () => {
   return (
     <FinanceProvider ownerKey={user?.id ?? 'anonymous'}>
       <BillReminderSession />
+      <LoanReminderSession />
       <OfflineSessionSync />
       <HomeWidgetSession />
       <PlanningSyncSession />

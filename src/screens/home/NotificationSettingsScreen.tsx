@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -30,6 +30,8 @@ import {
 } from '../../native/financialReminder';
 import type { RootStackParamList } from '../../navigation/AppNavigator';
 import { notificationsService } from '../../services/notifications';
+import LoanReminderSettings from '../../components/LoanReminderSettings';
+import { getApiStorageBaseUrl } from '../../services/api';
 import type { NotificationSettings } from '../../types/notification';
 import { getUserFriendlyErrorMessage } from '../../utils/errors';
 import {
@@ -87,7 +89,12 @@ const getErrorMessage = (error: unknown, fallback: string) =>
   getUserFriendlyErrorMessage(error, fallback);
 
 const NotificationSettingsScreen = ({ navigation }: Props) => {
-  const { token } = useAuth();
+  const { token, user } = useAuth();
+  const server = getApiStorageBaseUrl();
+  const loanScope = useMemo(
+    () => (user?.id ? { userId: user.id, server } : null),
+    [user?.id, server],
+  );
   const [settings, setSettings] = useState<NotificationSettings | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [savingKey, setSavingKey] = useState<SettingKey | null>(null);
@@ -231,6 +238,7 @@ const NotificationSettingsScreen = ({ navigation }: Props) => {
         </View>
       ) : (
         <ScrollView contentContainerStyle={styles.content}>
+          {loanScope ? <LoanReminderSettings scope={loanScope} /> : null}
           {settingRows.map(row => {
             const Icon = row.Icon;
             const value = Boolean(settings?.[row.key]);

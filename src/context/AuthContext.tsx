@@ -22,6 +22,7 @@ import type { AuthUser, ProfileUpdatePayload } from '../types/auth';
 import { GOOGLE_WEB_CLIENT_ID } from '../config/google';
 import { bankNotificationReader } from '../native/bankNotificationReader';
 import { billReminderSession } from '../services/billReminderSession';
+import { loanReminderSession } from '../services/loanReminderSession';
 import { createSharedProvider } from './sharedProvider';
 
 type AuthContextValue = {
@@ -153,6 +154,7 @@ const AuthController = ({
 
   const clearSession = () => {
     billReminderSession.set(null).catch(() => undefined);
+    loanReminderSession.set(null).catch(() => undefined);
     sessionVersionRef.current += 1;
     retryRef.current = null;
     invalidateAuthSession();
