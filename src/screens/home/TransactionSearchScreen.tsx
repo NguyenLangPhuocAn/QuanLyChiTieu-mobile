@@ -161,10 +161,6 @@ const TransactionSearchScreen = ({ navigation, route }: Props) => {
   });
   const [isLoading, setIsLoading] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
-  const [cachedView, setCachedView] = useState<{
-    updatedAt: string;
-    loadedCount: number;
-  } | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const selectedCategory = useMemo(
     () => categories.find(category => category.id === categoryId) ?? null,
@@ -325,7 +321,6 @@ const TransactionSearchScreen = ({ navigation, route }: Props) => {
     if (!token) {
       setIsLoading(false);
       setTransactions([]);
-      setCachedView(null);
       setMeta({ total: 0, totalPages: 1, income: 0, expense: 0, net: 0 });
       setSearchError(null);
       return;
@@ -334,7 +329,6 @@ const TransactionSearchScreen = ({ navigation, route }: Props) => {
     setIsLoading(true);
     setSearchError(null);
     setTransactions([]);
-    setCachedView(null);
     setMeta({ total: 0, totalPages: 1, income: 0, expense: 0, net: 0 });
     const timer = setTimeout(async () => {
       const loadCached = async () => {
@@ -367,10 +361,6 @@ const TransactionSearchScreen = ({ navigation, route }: Props) => {
           ),
         );
         setMeta({ total: rows.length, totalPages, income: 0, expense: 0, net: 0 });
-        setCachedView({
-          updatedAt: cached.updatedAt,
-          loadedCount: cached.transactions.length,
-        });
         setCategories(cached.categories);
         return true;
       };
@@ -387,7 +377,6 @@ const TransactionSearchScreen = ({ navigation, route }: Props) => {
           return;
         }
         setTransactions(mapApiTransactions(response.data, wallets));
-        setCachedView(null);
         setMeta({
           total: response.meta.total,
           totalPages: response.meta.totalPages,
@@ -1260,7 +1249,6 @@ const TransactionSearchScreen = ({ navigation, route }: Props) => {
 };
 
 const styles = StyleSheet.create({
-  cacheNotice: { color: '#805C43', marginBottom: 12 },
   retryButton: {
     minHeight: 44,
     paddingHorizontal: 20,
