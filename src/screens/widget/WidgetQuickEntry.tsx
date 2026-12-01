@@ -516,10 +516,14 @@ function Panel({ entryUrl }: Props) {
         note,
         date,
         currency,
-        items: items.map(item => ({
-          ...item,
-          amount: Number(parsePositiveMoneyInput(item.amount)),
-        })),
+        // Bỏ qua dòng trống hoàn toàn (bấm "Thêm món" rồi không nhập gì).
+        items: items
+          .filter(item => item.name.trim() || item.amount.trim())
+          .map(item => ({
+            ...item,
+            name: item.name.trim(),
+            amount: Number(parsePositiveMoneyInput(item.amount)),
+          })),
       },
       transactionRequestId.current,
     );
@@ -1000,6 +1004,17 @@ function Panel({ entryUrl }: Props) {
                   {w}
                 </Text>
               ))}
+              {type !== 'LOAN_DEBT' && !items.length && (
+                <TouchableOpacity
+                  accessibilityRole="button"
+                  accessibilityLabel="Thêm chi tiết hóa đơn widget"
+                  disabled={ocrBusy}
+                  onPress={() => setItems([{ name: '', amount: '' }])}
+                  style={s.addItem}
+                >
+                  <Text style={s.close}>+ Thêm chi tiết hóa đơn</Text>
+                </TouchableOpacity>
+              )}
               {type !== 'LOAN_DEBT' && !!items.length && (
                 <View style={s.subpanel}>
                   <Text style={s.label}>Các món ({items.length})</Text>
@@ -1007,6 +1022,7 @@ function Panel({ entryUrl }: Props) {
                     <View key={index} style={s.row}>
                       <TextInput
                         accessibilityLabel={`Tên món ${index + 1}`}
+                        placeholder="Tên món"
                         value={item.name}
                         style={[s.input, s.itemName]}
                         onChangeText={name =>
@@ -1023,6 +1039,7 @@ function Panel({ entryUrl }: Props) {
                           item.amount,
                           moneyCurrency,
                         )}
+                        placeholder="Số tiền"
                         keyboardType="decimal-pad"
                         style={[s.input, s.itemAmount]}
                         onChangeText={value =>
@@ -1054,6 +1071,28 @@ function Panel({ entryUrl }: Props) {
                       </TouchableOpacity>
                     </View>
                   ))}
+                  <View style={s.row}>
+                    <TouchableOpacity
+                      accessibilityRole="button"
+                      accessibilityLabel="Thêm món widget"
+                      onPress={() =>
+                        setItems(previous => [
+                          ...previous,
+                          { name: '', amount: '' },
+                        ])
+                      }
+                      style={s.addItem}
+                    >
+                      <Text style={s.close}>+ Thêm món</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      accessibilityRole="button"
+                      accessibilityLabel="Xóa toàn bộ chi tiết hóa đơn widget"
+                      onPress={() => setItems([])}
+                    >
+                      <Text style={s.close}>Xóa tất cả</Text>
+                    </TouchableOpacity>
+                  </View>
                 </View>
               )}
             </>
@@ -1324,6 +1363,7 @@ const s = StyleSheet.create({
     backgroundColor: '#FFF2E4',
     borderRadius: 14,
   },
+  addItem: { flex: 1 },
   itemName: { flex: 1 },
   itemAmount: { width: 85 },
 });

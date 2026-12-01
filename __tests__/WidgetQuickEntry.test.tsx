@@ -776,3 +776,44 @@ it('keeps an OCR error in the photo flow and lets the user choose another image 
   expect(homeWidget.closeQuickEntry).not.toHaveBeenCalled();
   expect(saveWidgetEntry).not.toHaveBeenCalled();
 });
+
+it('adds receipt details manually from the widget without OCR', async () => {
+  await mount();
+  expect(control('Tên món 1')).toBeUndefined();
+  await press('Thêm chi tiết hóa đơn widget');
+  await fill('Tên món 1', '  Cà phê sữa ');
+  await fill('Thành tiền món 1', '29.000');
+  await press('Thêm món widget');
+  await fill('Tên món 2', 'Bánh mì');
+  await fill('Thành tiền món 2', '20.000');
+  await press('Thêm món widget');
+  await fill('Số tiền widget', '49.000');
+  await press('Ví QA · VND');
+  jest.mocked(saveWidgetEntry).mockResolvedValueOnce('SAVED');
+  await press('Thêm giao dịch');
+  expect(saveWidgetEntry).toHaveBeenCalledTimes(1);
+  expect(jest.mocked(saveWidgetEntry).mock.calls[0][2]).toMatchObject({
+    amount: '49000',
+    receipt_items: [
+      { name: 'Cà phê sữa', amount: 29000 },
+      { name: 'Bánh mì', amount: 20000 },
+    ],
+  });
+});
+
+it('blocks a half-filled receipt item and clears all details on request', async () => {
+  await mount();
+  await press('Thêm chi tiết hóa đơn widget');
+  await fill('Tên món 1', 'Trà đá');
+  await fill('Số tiền widget', '10000');
+  await press('Ví QA · VND');
+  await press('Thêm giao dịch');
+  expect(saveWidgetEntry).not.toHaveBeenCalled();
+  await press('Xóa toàn bộ chi tiết hóa đơn widget');
+  expect(control('Tên món 1')).toBeUndefined();
+  jest.mocked(saveWidgetEntry).mockResolvedValueOnce('SAVED');
+  await press('Thêm giao dịch');
+  expect(
+    jest.mocked(saveWidgetEntry).mock.calls[0][2].receipt_items,
+  ).toBeNull();
+});
