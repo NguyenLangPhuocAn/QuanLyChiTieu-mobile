@@ -85,6 +85,8 @@ const renderCategoriesScreen = async (
     setSelectedTransactionCategory: jest.fn(),
     selectedBudgetCategory: null,
     setSelectedBudgetCategory: jest.fn(),
+    selectedRuleCategory: null,
+    setSelectedRuleCategory: jest.fn(),
   } as ReturnType<typeof useFinance>);
   mockedCategoriesService.getAll.mockResolvedValue([]);
 

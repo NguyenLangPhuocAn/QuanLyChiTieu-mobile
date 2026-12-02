@@ -84,9 +84,11 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
   const {
     categories,
     selectedBudgetCategory,
+    selectedRuleCategory,
     selectedTransactionCategory,
     setCategories,
     setSelectedBudgetCategory,
+    setSelectedRuleCategory,
     setSelectedTransactionCategory,
   } = useFinance();
   const selectTarget = route.params?.selectTarget ?? 'transaction';
@@ -322,6 +324,8 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
 
     if (selectTarget === 'budget') {
       setSelectedBudgetCategory(category);
+    } else if (selectTarget === 'rule') {
+      setSelectedRuleCategory(category);
     } else {
       setSelectedTransactionCategory(category);
     }
@@ -383,10 +387,7 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
           await offlineCategoryQueue.update(user.id, selectedCategory, payload);
           await displayCategories(user.id, baseCategories.current);
           closeModal();
-          Alert.alert(
-            'Đã lưu',
-            'Sẽ đồng bộ khi có mạng.',
-          );
+          Alert.alert('Đã lưu', 'Sẽ đồng bộ khi có mạng.');
           return;
         }
 
@@ -410,10 +411,7 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
           await offlineCategoryQueue.create(user.id, payload, requestId);
           await displayCategories(user.id, baseCategories.current);
           closeModal();
-          Alert.alert(
-            'Đã lưu',
-            'Sẽ đồng bộ khi có mạng.',
-          );
+          Alert.alert('Đã lưu', 'Sẽ đồng bộ khi có mạng.');
           return;
         }
 
@@ -464,10 +462,7 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
         await displayCategories(user.id, baseCategories.current);
         financeRefresh.emit();
         closeModal();
-        Alert.alert(
-          'Đã lưu',
-          'Thay đổi sẽ được xem trước khi đồng bộ.',
-        );
+        Alert.alert('Đã lưu', 'Thay đổi sẽ được xem trước khi đồng bộ.');
         return;
       }
       try {
@@ -477,10 +472,7 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
         await offlineCategoryQueue.remove(user.id, selectedCategory);
         await displayCategories(user.id, baseCategories.current);
         closeModal();
-        Alert.alert(
-          'Đã lưu',
-          'Sẽ đồng bộ khi có mạng.',
-        );
+        Alert.alert('Đã lưu', 'Sẽ đồng bộ khi có mạng.');
         return;
       }
       await fetchCategories();
@@ -588,6 +580,8 @@ const CategoriesScreen = ({ navigation, route }: Props) => {
               isSelectMode &&
               (selectTarget === 'budget'
                 ? selectedBudgetCategory?.id
+                : selectTarget === 'rule'
+                ? selectedRuleCategory?.id
                 : selectedTransactionCategory?.id) === category.id;
             const canEditCategory = !category.is_system && canCreateCategory;
 

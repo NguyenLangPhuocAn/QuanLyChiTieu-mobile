@@ -100,7 +100,7 @@ export type RootStackParamList = {
   Categories:
     | {
         selectMode?: boolean;
-        selectTarget?: 'transaction' | 'budget';
+        selectTarget?: 'transaction' | 'budget' | 'rule';
         categoryType?: 'INCOME' | 'EXPENSE';
       }
     | undefined;

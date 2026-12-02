@@ -21,6 +21,8 @@ type FinanceContextValue = {
   setSelectedTransactionCategory: (category: Category | null) => void;
   selectedBudgetCategory: Category | null;
   setSelectedBudgetCategory: (category: Category | null) => void;
+  selectedRuleCategory: Category | null;
+  setSelectedRuleCategory: (category: Category | null) => void;
 };
 
 const FinanceContext = createContext<FinanceContextValue | undefined>(
@@ -51,6 +53,8 @@ const FinanceSession = ({ children }: React.PropsWithChildren) => {
     useState<Category | null>(null);
   const [selectedBudgetCategory, setSelectedBudgetCategory] =
     useState<Category | null>(null);
+  const [selectedRuleCategory, setSelectedRuleCategory] =
+    useState<Category | null>(null);
 
   const value = useMemo(
     () => ({
@@ -68,12 +72,15 @@ const FinanceSession = ({ children }: React.PropsWithChildren) => {
       setSelectedTransactionCategory,
       selectedBudgetCategory,
       setSelectedBudgetCategory,
+      selectedRuleCategory,
+      setSelectedRuleCategory,
     }),
     [
       budgets,
       categories,
       preferredCurrency,
       selectedBudgetCategory,
+      selectedRuleCategory,
       selectedTransactionCategory,
       tags,
       transactions,

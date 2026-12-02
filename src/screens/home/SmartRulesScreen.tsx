@@ -11,7 +11,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { ArrowLeft, Check, Trash2 } from 'lucide-react-native';
+import { ArrowLeft, Trash2 } from 'lucide-react-native';
+import CategoryIcon from '../../components/CategoryIcon';
 import { Colors } from '../../constants/Colors';
 import { useAuth } from '../../context/AuthContext';
 import { useFinance } from '../../context/FinanceContext';
@@ -27,19 +28,39 @@ const SmartRulesScreen = () => {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { user } = useAuth();
-  const { categories } = useFinance();
+  const { categories, selectedRuleCategory, setSelectedRuleCategory } =
+    useFinance();
   const [rules, setRules] = useState<SmartRule[]>([]);
   const [keyword, setKeyword] = useState('');
-  const [categoryId, setCategoryId] = useState<number | null>(null);
   const [ruleType, setRuleType] = useState<'EXPENSE' | 'INCOME'>('EXPENSE');
   const cashFlowCategories = useMemo(
     () => filterNormalCashFlowCategories(categories),
     [categories],
   );
-  const visibleCategories = useMemo(
-    () => cashFlowCategories.filter(category => category.type === ruleType),
-    [cashFlowCategories, ruleType],
-  );
+  const selectedCategory =
+    selectedRuleCategory?.type === ruleType ? selectedRuleCategory : null;
+
+  useEffect(() => {
+    setSelectedRuleCategory(null);
+    return () => setSelectedRuleCategory(null);
+  }, [setSelectedRuleCategory]);
+
+  useEffect(() => {
+    if (
+      selectedRuleCategory?.type === 'EXPENSE' ||
+      selectedRuleCategory?.type === 'INCOME'
+    ) {
+      setRuleType(selectedRuleCategory.type);
+    }
+  }, [selectedRuleCategory]);
+
+  const openCategoryPicker = () => {
+    navigation.navigate('Categories', {
+      selectMode: true,
+      selectTarget: 'rule',
+      categoryType: ruleType,
+    });
+  };
 
   const persist = useCallback(
     async (nextRules: SmartRule[]) => {
@@ -53,7 +74,10 @@ const SmartRulesScreen = () => {
   useEffect(() => {
     if (!user?.id) return;
     smartRulesService.getRules(user.id).then(async saved => {
-      if (saved.length > 0 || (await smartRulesService.hasSavedRules(user.id))) {
+      if (
+        saved.length > 0 ||
+        (await smartRulesService.hasSavedRules(user.id))
+      ) {
         setRules(saved);
         return;
       }
@@ -79,7 +103,7 @@ const SmartRulesScreen = () => {
 
   const addRule = async () => {
     const normalizedKeyword = keyword.trim();
-    const category = visibleCategories.find(item => item.id === categoryId);
+    const category = selectedCategory;
 
     if (!normalizedKeyword || !category) {
       Alert.alert(
@@ -125,7 +149,7 @@ const SmartRulesScreen = () => {
                 ),
               );
               setKeyword('');
-              setCategoryId(null);
+              setSelectedRuleCategory(null);
             },
           },
         ],
@@ -144,7 +168,7 @@ const SmartRulesScreen = () => {
       },
     ]);
     setKeyword('');
-    setCategoryId(null);
+    setSelectedRuleCategory(null);
   };
 
   return (
@@ -197,7 +221,7 @@ const SmartRulesScreen = () => {
                   ]}
                   onPress={() => {
                     setRuleType(type);
-                    setCategoryId(null);
+                    setSelectedRuleCategory(null);
                   }}
                 >
                   <Text
@@ -212,36 +236,28 @@ const SmartRulesScreen = () => {
               );
             })}
           </View>
-          <Text style={styles.label}>
-            Danh mục {ruleType === 'EXPENSE' ? 'chi' : 'thu'}
-          </Text>
-          <View style={styles.categoryWrap}>
-            {visibleCategories.map(category => {
-              const selected = category.id === categoryId;
-              return (
-                <TouchableOpacity
-                  key={category.id}
-                  style={[styles.categoryChip, selected && styles.chipSelected]}
-                  onPress={() => setCategoryId(category.id)}
-                >
-                  {selected ? <Check size={14} color={Colors.white} /> : null}
-                  <Text
-                    style={[
-                      styles.categoryText,
-                      selected && styles.categoryTextSelected,
-                    ]}
-                  >
-                    {category.name}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
-          {visibleCategories.length === 0 ? (
-            <Text style={styles.categoryEmpty}>
-              Chưa có danh mục {ruleType === 'EXPENSE' ? 'chi' : 'thu'} để chọn.
+          <Text style={styles.label}>Danh mục</Text>
+          <TouchableOpacity
+            style={styles.categorySelectCard}
+            onPress={openCategoryPicker}
+            accessibilityRole="button"
+            accessibilityLabel="Chọn danh mục cho quy tắc"
+          >
+            <View style={styles.categorySelectIcon}>
+              <CategoryIcon icon={selectedCategory?.icon ?? null} size={20} />
+            </View>
+            <View style={styles.categorySelectCopy}>
+              <Text style={styles.categorySelectName}>
+                {selectedCategory?.name ?? 'Chọn danh mục'}
+              </Text>
+              <Text style={styles.categorySelectMeta}>
+                {ruleType === 'EXPENSE' ? 'Khoản chi' : 'Khoản thu'}
+              </Text>
+            </View>
+            <Text style={styles.selectorHint}>
+              {selectedCategory ? 'Đổi' : 'Chọn'}
             </Text>
-          ) : null}
+          </TouchableOpacity>
           <TouchableOpacity style={styles.saveButton} onPress={addRule}>
             <Text style={styles.saveButtonText}>Lưu quy tắc</Text>
           </TouchableOpacity>
@@ -416,36 +432,36 @@ const styles = StyleSheet.create({
   typeSegmentButtonSelected: { backgroundColor: Colors.primary },
   typeSegmentText: { color: '#7A5438', fontWeight: '900' },
   typeSegmentTextSelected: { color: Colors.white },
-  categoryWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  categoryChip: {
-    width: '23%',
-    minHeight: 42,
+  categorySelectCard: {
+    minHeight: 72,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: '#F2D9C0',
+    backgroundColor: '#FFF6EF',
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 14,
+  },
+  categorySelectIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 16,
+    backgroundColor: '#FFF0DF',
+    alignItems: 'center',
     justifyContent: 'center',
-    gap: 5,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: '#EFC9A6',
-    paddingHorizontal: 4,
-    backgroundColor: '#FFF8F1',
   },
-  chipSelected: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
-  },
-  categoryText: {
-    color: '#7A5438',
-    fontSize: 12,
-    fontWeight: '800',
-    textAlign: 'center',
-  },
-  categoryTextSelected: { color: Colors.white },
-  categoryEmpty: {
+  categorySelectCopy: { flex: 1 },
+  categorySelectName: { color: '#4C2A18', fontSize: 15, fontWeight: '900' },
+  categorySelectMeta: {
     color: '#8B6548',
     fontSize: 12,
-    fontWeight: '700',
-    paddingVertical: 8,
+    fontWeight: '800',
+    marginTop: 4,
+  },
+  selectorHint: {
+    color: '#F28C28',
+    fontWeight: '800',
   },
   saveButton: {
     minHeight: 50,
