@@ -15,14 +15,11 @@ import {
   ChartColumnBig,
   ChevronLeft,
   ChevronRight,
-  CircleDollarSign,
   Eye,
   EyeOff,
   Lightbulb,
-  PiggyBank,
   ShieldAlert,
   Target,
-  TrendingDown,
   TrendingUp,
   Wallet as WalletIcon,
   WalletCards,
@@ -581,9 +578,8 @@ const OverviewScreen = ({
 
         <View style={styles.statGrid}>
           <View style={styles.statCard}>
-            <TrendingIcon type="income" />
-            <Text style={styles.statLabel} numberOfLines={2}>
-              Tổng thu
+            <Text style={styles.statLabel} numberOfLines={1}>
+              Thu
             </Text>
             <Text
               style={[styles.statValue, styles.incomeText]}
@@ -594,10 +590,9 @@ const OverviewScreen = ({
               {formatCurrency(income, preferredCurrency)}
             </Text>
           </View>
-          <View style={styles.statCard}>
-            <TrendingIcon type="expense" />
-            <Text style={styles.statLabel} numberOfLines={2}>
-              Tổng chi
+          <View style={[styles.statCard, styles.statCardDivider]}>
+            <Text style={styles.statLabel} numberOfLines={1}>
+              Chi
             </Text>
             <Text
               style={[styles.statValue, styles.expenseText]}
@@ -608,12 +603,9 @@ const OverviewScreen = ({
               {formatCurrency(expense, preferredCurrency)}
             </Text>
           </View>
-          <View style={styles.statCard}>
-            <View style={styles.savingIcon}>
-              <PiggyBank size={18} color="#C87900" />
-            </View>
-            <Text style={styles.statLabel} numberOfLines={2}>
-              Thu - chi kỳ này
+          <View style={[styles.statCard, styles.statCardDivider]}>
+            <Text style={styles.statLabel} numberOfLines={1}>
+              Còn lại
             </Text>
             <Text
               style={[styles.statValue, styles.savingText]}
@@ -656,9 +648,7 @@ const OverviewScreen = ({
                 style={styles.quickButton}
                 onPress={item.onPress}
               >
-                <View style={styles.quickIcon}>
-                  <Icon size={20} color={Colors.primary} />
-                </View>
+                <Icon size={22} color="#B8621F" strokeWidth={1.8} />
                 <Text style={styles.quickLabel}>{item.label}</Text>
               </TouchableOpacity>
             );
@@ -749,9 +739,6 @@ const OverviewScreen = ({
               activeOpacity={0.82}
               onPress={() => navigation.navigate('SavingsGoals')}
             >
-              <View style={styles.emptySavingsIcon}>
-                <PiggyBank size={20} color={Colors.primary} />
-              </View>
               <View style={styles.emptySavingsCopy}>
                 <Text style={styles.emptySavingsTitle}>
                   Chưa có mục tiêu tiết kiệm
@@ -772,9 +759,6 @@ const OverviewScreen = ({
               >
                 <View style={styles.savingsTop}>
                   <View style={styles.savingsIdentity}>
-                    <View style={styles.savingsIcon}>
-                      <PiggyBank size={17} color={Colors.primary} />
-                    </View>
                     <View style={styles.savingsCopy}>
                       <Text style={styles.savingsName} numberOfLines={1}>
                         {goal.name}
@@ -834,13 +818,8 @@ const OverviewScreen = ({
             </TouchableOpacity>
           </View>
           <View style={styles.monthCompareGrid}>
-            <View style={[styles.monthCompareCard, styles.incomeCompareCard]}>
-              <View style={styles.compareTopRow}>
-                <View style={styles.compareIncomeBadge}>
-                  <TrendingUp size={15} color="#16A34A" />
-                </View>
-                <Text style={styles.compareLabel}>Tổng thu kỳ này</Text>
-              </View>
+            <View style={styles.monthCompareCard}>
+              <Text style={styles.compareLabel}>Thu kỳ này</Text>
               <Text style={styles.compareIncome}>
                 {formatCurrency(income, preferredCurrency)}
               </Text>
@@ -852,13 +831,8 @@ const OverviewScreen = ({
                 {formatCurrency(lastThreeAverageIncome, preferredCurrency)}
               </Text>
             </View>
-            <View style={[styles.monthCompareCard, styles.expenseCompareCard]}>
-              <View style={styles.compareTopRow}>
-                <View style={styles.compareExpenseBadge}>
-                  <TrendingDown size={15} color="#EA580C" />
-                </View>
-                <Text style={styles.compareLabel}>Tổng chi kỳ này</Text>
-              </View>
+            <View style={[styles.monthCompareCard, styles.monthCompareDivider]}>
+              <Text style={styles.compareLabel}>Chi kỳ này</Text>
               <Text style={styles.compareExpense}>
                 {formatCurrency(expense, preferredCurrency)}
               </Text>
@@ -876,9 +850,6 @@ const OverviewScreen = ({
         <View style={styles.weeklyExpenseCard}>
           <View style={styles.weeklyHeader}>
             <Text style={styles.chartTitle}>Xu hướng chi tiêu</Text>
-            <View style={styles.trendBadge}>
-              <Text style={styles.trendBadgeText}>Xu hướng</Text>
-            </View>
           </View>
           <Text style={styles.weeklyTotal}>
             {formatCurrency(trendExpense, preferredCurrency)}
@@ -944,11 +915,11 @@ const OverviewScreen = ({
         </View>
 
         <View style={styles.insightCard}>
-          <View style={styles.insightIcon}>
-            <Lightbulb size={21} color="#C87900" />
-          </View>
           <View style={styles.insightCopy}>
-            <Text style={styles.insightTitle}>Gợi ý kỳ này</Text>
+            <View style={styles.insightHeader}>
+              <Lightbulb size={16} color="#B07400" />
+              <Text style={styles.insightTitle}>Gợi ý kỳ này</Text>
+            </View>
             {budgetRows.length === 0 && topCategories.length === 0 ? (
               <Text style={styles.insightText}>
                 Chưa có dữ liệu để tạo gợi ý. Hãy thêm giao dịch và ngân sách.
@@ -979,9 +950,9 @@ const OverviewScreen = ({
 
         {budgetAlerts.length > 0 ? (
           <View style={styles.warningCard}>
-            <View style={styles.sectionHeader}>
+            <View style={styles.insightHeader}>
+              <ShieldAlert size={16} color="#C75A1B" />
               <Text style={styles.warningTitle}>Cảnh báo ngân sách</Text>
-              <ShieldAlert size={20} color="#C75A1B" />
             </View>
             {budgetAlerts.slice(0, 2).map(alert => (
               <View key={alert.walletId} style={styles.warningRow}>
@@ -997,9 +968,6 @@ const OverviewScreen = ({
         <View style={styles.card}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Giao dịch mới nhất</Text>
-            <Text style={styles.mutedAction}>
-              {recentTransactions.length} mới nhất
-            </Text>
           </View>
           {recentTransactions.length === 0 ? (
             <Text style={styles.emptyText}>Chưa có giao dịch gần đây.</Text>
@@ -1147,17 +1115,6 @@ const OverviewScreen = ({
     </>
   );
 };
-
-const TrendingIcon = ({ type }: { type: 'income' | 'expense' }) => (
-  <View
-    style={type === 'income' ? styles.trendIncomeIcon : styles.trendExpenseIcon}
-  >
-    <CircleDollarSign
-      size={18}
-      color={type === 'income' ? '#188F5A' : '#D87219'}
-    />
-  </View>
-);
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFF3E8' },
@@ -1351,104 +1308,72 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   emptyOnDark: { color: '#7A4A28', fontWeight: '800', lineHeight: 20 },
-  quickGrid: { flexDirection: 'row', gap: 10 },
+  quickGrid: {
+    flexDirection: 'row',
+    backgroundColor: '#FFFDFB',
+    borderRadius: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#E3C3A5',
+    paddingVertical: 12,
+  },
   quickButton: {
     flex: 1,
-    minHeight: 86,
-    backgroundColor: '#FFFDFB',
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#F0C49B',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 8,
-  },
-  quickIcon: {
-    width: 38,
-    height: 38,
-    borderRadius: 15,
-    backgroundColor: '#FFF0DF',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 8,
+    gap: 6,
+    paddingVertical: 4,
   },
   quickLabel: {
-    color: '#4A2B1A',
-    fontSize: 11,
-    fontWeight: '900',
+    color: '#5A3A26',
+    fontSize: 12,
+    fontWeight: '600',
     textAlign: 'center',
   },
-  statGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  statCard: {
-    flexGrow: 1,
-    flexBasis: '30%',
-    minWidth: 104,
+  statGrid: {
+    flexDirection: 'row',
     backgroundColor: '#FFFDFB',
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#F0C49B',
-    padding: 10,
-    minHeight: 112,
-    justifyContent: 'space-between',
+    borderRadius: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#E3C3A5',
+    paddingVertical: 12,
   },
-  trendIncomeIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 14,
-    backgroundColor: '#E9F8EF',
-    alignItems: 'center',
-    justifyContent: 'center',
+  statCard: {
+    flex: 1,
+    paddingHorizontal: 12,
   },
-  trendExpenseIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 14,
-    backgroundColor: '#FFF0DF',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  savingIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 14,
-    backgroundColor: '#FFF0DF',
-    borderWidth: 1,
-    borderColor: '#F0C49B',
-    alignItems: 'center',
-    justifyContent: 'center',
+  statCardDivider: {
+    borderLeftWidth: StyleSheet.hairlineWidth,
+    borderLeftColor: '#E3C3A5',
   },
   statLabel: {
-    color: '#8B6548',
-    fontSize: 10,
-    fontWeight: '900',
-    lineHeight: 14,
-    minHeight: 28,
-    marginTop: 8,
+    color: '#9A7A5E',
+    fontSize: 12,
+    fontWeight: '500',
   },
-  statValue: { fontSize: 13, fontWeight: '900', lineHeight: 17, marginTop: 4 },
+  statValue: { fontSize: 15, fontWeight: '700', lineHeight: 20, marginTop: 4 },
   incomeText: { color: '#188F5A' },
-  expenseText: { color: '#D87219' },
-  savingText: { color: '#C87900' },
+  expenseText: { color: '#C75A1B' },
+  savingText: { color: '#4A2B1A' },
   card: {
     backgroundColor: '#FFFDFB',
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: '#F0C49B',
-    padding: 14,
+    borderRadius: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#E3C3A5',
+    padding: 16,
   },
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 10,
-    marginBottom: 12,
+    marginBottom: 8,
   },
-  sectionTitle: { color: '#4A2B1A', fontSize: 18, fontWeight: '900' },
+  sectionTitle: { color: '#3E2516', fontSize: 16, fontWeight: '700' },
   emptyText: {
-    color: '#8B6548',
-    fontWeight: '800',
-    lineHeight: 21,
-    marginTop: 4,
+    color: '#9A7A5E',
+    fontWeight: '400',
+    lineHeight: 20,
+    marginTop: 2,
   },
   budgetRow: { marginTop: 12 },
   budgetTop: {
@@ -1499,12 +1424,7 @@ const styles = StyleSheet.create({
     marginTop: 7,
   },
   savingsRow: {
-    marginTop: 10,
-    borderRadius: 18,
-    backgroundColor: '#FFF8F1',
-    borderWidth: 1,
-    borderColor: '#F3D4B7',
-    padding: 12,
+    paddingVertical: 10,
   },
   savingsTop: {
     flexDirection: 'row',
@@ -1519,49 +1439,36 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 9,
   },
-  savingsIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 12,
-    backgroundColor: '#FFF0DF',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   savingsCopy: { flex: 1, minWidth: 0 },
-  savingsName: { color: '#4A2B1A', fontSize: 14, fontWeight: '900' },
+  savingsName: { color: '#3E2516', fontSize: 15, fontWeight: '600' },
   savingsWallet: {
-    color: '#9A765B',
-    fontSize: 11,
-    fontWeight: '700',
+    color: '#9A7A5E',
+    fontSize: 12,
+    fontWeight: '400',
     marginTop: 2,
   },
   savingsPercent: {
-    overflow: 'hidden',
-    borderRadius: 999,
-    backgroundColor: '#E9F8EF',
     color: '#188F5A',
-    paddingHorizontal: 9,
-    paddingVertical: 4,
-    fontSize: 11,
-    fontWeight: '900',
+    fontSize: 14,
+    fontWeight: '700',
   },
   savingsProgressTrack: {
-    height: 10,
-    borderRadius: 999,
-    backgroundColor: '#DDF3E7',
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#EFE3D6',
     overflow: 'hidden',
     marginTop: 10,
   },
   savingsProgressFill: {
     height: '100%',
-    borderRadius: 999,
+    borderRadius: 3,
     backgroundColor: '#1C9B61',
   },
   savingsAmount: {
     color: '#5E3C28',
-    fontSize: 12,
-    fontWeight: '900',
-    marginTop: 7,
+    fontSize: 13,
+    fontWeight: '600',
+    marginTop: 8,
   },
   savingsDetails: {
     flexDirection: 'row',
@@ -1571,80 +1478,51 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   savingsDetailText: {
-    color: '#8B6548',
-    fontSize: 11,
-    fontWeight: '700',
+    color: '#9A7A5E',
+    fontSize: 12,
+    fontWeight: '400',
   },
   emptySavings: {
-    minHeight: 76,
-    borderRadius: 18,
-    backgroundColor: '#FFF8F1',
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: '#EBC49F',
-    padding: 12,
+    paddingVertical: 6,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
   },
-  emptySavingsIcon: {
-    width: 38,
-    height: 38,
-    borderRadius: 14,
-    backgroundColor: '#FFF0DF',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   emptySavingsCopy: { flex: 1 },
-  emptySavingsTitle: { color: '#4A2B1A', fontSize: 13, fontWeight: '900' },
+  emptySavingsTitle: { color: '#3E2516', fontSize: 14, fontWeight: '600' },
   emptySavingsText: {
-    color: '#8B6548',
-    fontSize: 11,
-    fontWeight: '700',
-    lineHeight: 16,
-    marginTop: 3,
+    color: '#9A7A5E',
+    fontSize: 12,
+    fontWeight: '400',
+    lineHeight: 17,
+    marginTop: 2,
   },
   linkButton: { flexDirection: 'row', alignItems: 'center', gap: 2 },
-  linkText: { color: Colors.primary, fontWeight: '900' },
-  monthCompareGrid: { gap: 10 },
-  monthCompareCard: { borderRadius: 18, borderWidth: 1.2, padding: 12 },
-  incomeCompareCard: { borderColor: '#BBF7D0', backgroundColor: '#F7FDF8' },
-  expenseCompareCard: { borderColor: '#FED7AA', backgroundColor: '#FFF8F1' },
-  compareTopRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  compareIncomeBadge: {
-    width: 28,
-    height: 28,
-    borderRadius: 11,
-    backgroundColor: '#DCFCE7',
-    alignItems: 'center',
-    justifyContent: 'center',
+  linkText: { color: '#B8621F', fontWeight: '600', fontSize: 13 },
+  monthCompareGrid: {},
+  monthCompareCard: { paddingVertical: 10 },
+  monthCompareDivider: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#EAD3BE',
   },
-  compareExpenseBadge: {
-    width: 28,
-    height: 28,
-    borderRadius: 11,
-    backgroundColor: '#FFEDD5',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  compareLabel: { color: '#7A4A28', fontSize: 12, fontWeight: '900', flex: 1 },
+  compareLabel: { color: '#9A7A5E', fontSize: 12, fontWeight: '500' },
   compareIncome: {
-    color: '#16A34A',
+    color: '#188F5A',
     fontSize: 20,
-    fontWeight: '900',
-    marginTop: 8,
+    fontWeight: '700',
+    marginTop: 2,
   },
   compareExpense: {
-    color: '#EA580C',
+    color: '#C75A1B',
     fontSize: 20,
-    fontWeight: '900',
-    marginTop: 8,
+    fontWeight: '700',
+    marginTop: 2,
   },
   compareMeta: {
-    color: '#8B735F',
+    color: '#9A7A5E',
     fontSize: 12,
-    fontWeight: '700',
-    marginTop: 5,
+    fontWeight: '400',
+    marginTop: 3,
   },
   filterChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   filterChip: {
@@ -1663,15 +1541,15 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   premiumText: { color: Colors.white, fontWeight: '900', fontSize: 12 },
-  chartTitle: { color: '#4A2B1A', fontSize: 16, fontWeight: '900' },
+  chartTitle: { color: '#3E2516', fontSize: 16, fontWeight: '700' },
   chartLoader: { marginVertical: 22 },
   chartSummary: { color: '#EA580C', fontWeight: '900', marginTop: 6 },
   weeklyExpenseCard: {
     backgroundColor: '#FFFDFB',
-    borderRadius: 22,
-    borderWidth: 1.2,
-    borderColor: '#F0C49B',
-    padding: 14,
+    borderRadius: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#E3C3A5',
+    padding: 16,
   },
   weeklyHeader: {
     flexDirection: 'row',
@@ -1679,18 +1557,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 10,
   },
-  trendBadge: {
-    borderRadius: 999,
-    backgroundColor: '#FFEDD5',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-  trendBadgeText: { color: '#EA580C', fontSize: 11, fontWeight: '900' },
   weeklyTotal: {
-    color: '#EA580C',
-    fontSize: 23,
-    fontWeight: '900',
-    marginTop: 10,
+    color: '#C75A1B',
+    fontSize: 22,
+    fontWeight: '700',
+    marginTop: 8,
   },
   weeklyChart: {
     minHeight: 132,
@@ -1707,13 +1578,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
   },
-  weeklyBar: { width: 18, borderRadius: 999 },
+  weeklyBar: { width: 24, borderTopLeftRadius: 4, borderTopRightRadius: 4 },
   weeklyBarNormal: { backgroundColor: '#FDBA74' },
   weeklyBarHighest: { backgroundColor: '#EA580C' },
   weeklyBarLabel: {
-    color: '#8B6548',
+    color: '#9A7A5E',
     fontSize: 11,
-    fontWeight: '800',
+    fontWeight: '500',
     marginTop: 8,
     textAlign: 'center',
   },
@@ -1724,54 +1595,48 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     gap: 5,
   },
-  weeklyFooterText: { color: '#7A4A28', fontSize: 12, fontWeight: '800' },
+  weeklyFooterText: { color: '#9A7A5E', fontSize: 12, fontWeight: '400' },
   insightCard: {
-    backgroundColor: '#FFF1CF',
-    borderRadius: 24,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: '#F2C972',
-    flexDirection: 'row',
-    gap: 12,
-  },
-  insightIcon: {
-    width: 42,
-    height: 42,
+    backgroundColor: '#FFF8E6',
     borderRadius: 16,
-    backgroundColor: '#FFE4A3',
+    padding: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#E9CF95',
+  },
+  insightHeader: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: 6,
+    marginBottom: 6,
   },
   insightCopy: { flex: 1 },
   insightTitle: {
-    color: '#4A2B1A',
-    fontSize: 18,
-    fontWeight: '900',
-    marginBottom: 6,
+    color: '#6B4A12',
+    fontSize: 14,
+    fontWeight: '700',
   },
-  insightText: { color: '#7A4A28', fontWeight: '800', lineHeight: 21 },
+  insightText: { color: '#5A3A26', fontWeight: '400', lineHeight: 20 },
   warningCard: {
-    backgroundColor: '#FFF0EA',
-    borderRadius: 24,
+    backgroundColor: '#FFFDFB',
+    borderRadius: 16,
     padding: 16,
-    borderWidth: 1,
-    borderColor: '#F1A58D',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#E3C3A5',
   },
-  warningTitle: { color: '#7A2B18', fontSize: 18, fontWeight: '900' },
+  warningTitle: { color: '#A63F1F', fontSize: 14, fontWeight: '700' },
   warningRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 9,
-    marginTop: 10,
+    marginTop: 6,
   },
   warningDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
+    width: 6,
+    height: 6,
+    borderRadius: 3,
     backgroundColor: '#D85F3F',
   },
-  warningText: { flex: 1, color: '#8F3F28', fontWeight: '800', lineHeight: 20 },
-  mutedAction: { color: '#8B6548', fontWeight: '800', fontSize: 12 },
+  warningText: { flex: 1, color: '#5A3A26', fontWeight: '400', lineHeight: 20 },
   transactionRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1781,19 +1646,19 @@ const styles = StyleSheet.create({
     borderTopColor: '#F4DDC8',
   },
   transactionIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 15,
-    backgroundColor: '#FFF0DF',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#FBF1E7',
     alignItems: 'center',
     justifyContent: 'center',
   },
   transactionInfo: { flex: 1, minWidth: 0 },
-  transactionName: { color: '#4A2B1A', fontWeight: '900' },
+  transactionName: { color: '#3E2516', fontWeight: '600', fontSize: 15 },
   transactionMeta: {
-    color: '#8B6548',
+    color: '#9A7A5E',
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '400',
     marginTop: 4,
   },
   transactionIncome: {
@@ -1811,15 +1676,15 @@ const styles = StyleSheet.create({
   panelRow: { gap: 14 },
   miniPanel: {
     backgroundColor: '#FFFDFB',
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: '#F0C49B',
+    borderRadius: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#E3C3A5',
     padding: 16,
   },
   panelTitle: {
-    color: '#4A2B1A',
-    fontSize: 17,
-    fontWeight: '900',
+    color: '#3E2516',
+    fontSize: 16,
+    fontWeight: '700',
     marginBottom: 8,
   },
   panelLine: {
@@ -1837,17 +1702,17 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   panelCategoryIcon: {
-    width: 30,
-    height: 30,
-    borderRadius: 12,
-    backgroundColor: '#FFF0DF',
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#FBF1E7',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  panelLabel: { flex: 1, color: '#8B6548', fontWeight: '800' },
+  panelLabel: { flex: 1, color: '#3E2516', fontWeight: '500' },
   panelValue: {
-    color: '#4A2B1A',
-    fontWeight: '900',
+    color: '#3E2516',
+    fontWeight: '600',
     maxWidth: '42%',
     textAlign: 'right',
   },

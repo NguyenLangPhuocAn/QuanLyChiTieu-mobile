@@ -26,7 +26,6 @@ import {
   ArrowLeft,
   Image as ImageIcon,
   ImagePlus,
-  MoreHorizontal,
   Plus,
   Search,
   WalletCards,
@@ -928,10 +927,7 @@ const HistoryScreen = ({
       }
 
       if (!token) {
-        Alert.alert(
-          'Chưa đăng nhập',
-          'Đã lưu. Sẽ đồng bộ khi có mạng.',
-        );
+        Alert.alert('Chưa đăng nhập', 'Đã lưu. Sẽ đồng bộ khi có mạng.');
         return;
       }
 
@@ -1011,48 +1007,41 @@ const HistoryScreen = ({
       !(await homeWidget.connected().catch(() => false));
     if (offline) {
       if (!user?.id) return;
-      Alert.alert(
-        'Xóa giao dịch?',
-        'Giao dịch sẽ được xóa khi có mạng.',
-        [
-          { text: 'Hủy', style: 'cancel' },
-          {
-            text: 'Xóa',
-            style: 'destructive',
-            onPress: () => {
-              dashboardCache
-                .read(user.id)
-                .then(cache => {
-                  const base =
-                    originalRows.current.get(transactionId) ??
-                    cache?.transactions.find(item => item.id === transactionId);
-                  if (!base) throw Error('Không tìm thấy giao dịch.');
-                  return offlineTransactionChanges.upsert(
-                    user.id,
-                    base,
-                    'DELETE',
-                  );
-                })
-                .then(() => fetchTransactionPage())
-                .then(() => resetEditForm())
-                .catch(error =>
-                  Alert.alert(
-                    'Chưa xóa được',
-                    getUserFriendlyErrorMessage(error, 'Vui lòng thử lại.'),
-                  ),
+      Alert.alert('Xóa giao dịch?', 'Giao dịch sẽ được xóa khi có mạng.', [
+        { text: 'Hủy', style: 'cancel' },
+        {
+          text: 'Xóa',
+          style: 'destructive',
+          onPress: () => {
+            dashboardCache
+              .read(user.id)
+              .then(cache => {
+                const base =
+                  originalRows.current.get(transactionId) ??
+                  cache?.transactions.find(item => item.id === transactionId);
+                if (!base) throw Error('Không tìm thấy giao dịch.');
+                return offlineTransactionChanges.upsert(
+                  user.id,
+                  base,
+                  'DELETE',
                 );
-            },
+              })
+              .then(() => fetchTransactionPage())
+              .then(() => resetEditForm())
+              .catch(error =>
+                Alert.alert(
+                  'Chưa xóa được',
+                  getUserFriendlyErrorMessage(error, 'Vui lòng thử lại.'),
+                ),
+              );
           },
-        ],
-      );
+        },
+      ]);
       return;
     }
 
     if (!token) {
-      Alert.alert(
-        'Chưa đăng nhập',
-        'Hãy kết nối mạng để xóa giao dịch.',
-      );
+      Alert.alert('Chưa đăng nhập', 'Hãy kết nối mạng để xóa giao dịch.');
       return;
     }
 
@@ -1111,7 +1100,6 @@ const HistoryScreen = ({
           </View>
         </View>
 
-
         {!loadError && !cachedView ? (
           <View style={styles.summaryRow}>
             <View style={styles.summaryCard}>
@@ -1166,51 +1154,54 @@ const HistoryScreen = ({
                 </Text>
                 <Text style={styles.dayCount}>{items.length} giao dịch</Text>
               </View>
-              {items.map(item => (
-                <TouchableOpacity
-                  accessibilityRole="button"
-                  accessibilityLabel={`Sửa giao dịch ${item.id}`}
-                  key={item.id}
-                  style={styles.card}
-                  activeOpacity={0.86}
-                  onPress={() => openEditModal(item)}
-                >
-                  <View style={styles.iconBox}>
-                    <CategoryIcon icon={item.categoryIcon} size={18} />
-                  </View>
-                  <View style={styles.itemInfo}>
-                    <Text style={styles.itemTitle} numberOfLines={1}>
-                      {item.note}
-                    </Text>
-                    <Text style={styles.meta}>
-                      {item.category} · {item.wallet}
-                    </Text>
-                    {offlineChanges.some(
-                      change => change.transactionId === Number(item.id),
-                    ) ? (
-                      <Text style={styles.meta}>Đang chờ đồng bộ</Text>
-                    ) : null}
-                    {(item.tags ?? []).length > 0 ? (
-                      <View style={styles.tagRow}>
-                        {(item.tags ?? []).slice(0, 3).map(tag => (
-                          <HashtagChip key={tag} name={tag} />
-                        ))}
-                      </View>
-                    ) : null}
-                  </View>
-                  <View style={styles.amountColumn}>
-                    <Text
-                      style={
-                        item.type === 'income' ? styles.income : styles.expense
-                      }
-                    >
-                      {item.type === 'income' ? '+' : '-'}
-                      {formatCurrency(item.amount, item.currency)}
-                    </Text>
-                    <MoreHorizontal size={20} color="#B57745" />
-                  </View>
-                </TouchableOpacity>
-              ))}
+              <View style={styles.dayList}>
+                {items.map((item, index) => (
+                  <TouchableOpacity
+                    accessibilityRole="button"
+                    accessibilityLabel={`Sửa giao dịch ${item.id}`}
+                    key={item.id}
+                    style={[styles.card, index > 0 && styles.cardDivider]}
+                    activeOpacity={0.86}
+                    onPress={() => openEditModal(item)}
+                  >
+                    <View style={styles.iconBox}>
+                      <CategoryIcon icon={item.categoryIcon} size={18} />
+                    </View>
+                    <View style={styles.itemInfo}>
+                      <Text style={styles.itemTitle} numberOfLines={1}>
+                        {item.note}
+                      </Text>
+                      <Text style={styles.meta}>
+                        {item.category} · {item.wallet}
+                      </Text>
+                      {offlineChanges.some(
+                        change => change.transactionId === Number(item.id),
+                      ) ? (
+                        <Text style={styles.meta}>Đang chờ đồng bộ</Text>
+                      ) : null}
+                      {(item.tags ?? []).length > 0 ? (
+                        <View style={styles.tagRow}>
+                          {(item.tags ?? []).slice(0, 3).map(tag => (
+                            <HashtagChip key={tag} name={tag} />
+                          ))}
+                        </View>
+                      ) : null}
+                    </View>
+                    <View style={styles.amountColumn}>
+                      <Text
+                        style={
+                          item.type === 'income'
+                            ? styles.income
+                            : styles.expense
+                        }
+                      >
+                        {item.type === 'income' ? '+' : '-'}
+                        {formatCurrency(item.amount, item.currency)}
+                      </Text>
+                    </View>
+                  </TouchableOpacity>
+                ))}
+              </View>
             </View>
           ))
         )}
@@ -2035,41 +2026,48 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   dayGroup: {
-    marginBottom: 10,
+    marginBottom: 18,
   },
   dayHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: 6,
     paddingHorizontal: 4,
   },
   dayTitle: {
-    color: '#4C2A18',
-    fontSize: 16,
-    fontWeight: '900',
+    color: '#6B4A33',
+    fontSize: 13,
+    fontWeight: '700',
   },
   dayCount: {
-    color: '#8A623F',
+    color: '#A0805F',
     fontSize: 12,
-    fontWeight: '800',
+    fontWeight: '500',
+  },
+  dayList: {
+    backgroundColor: Colors.white,
+    borderRadius: 14,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#E3C3A5',
+    overflow: 'hidden',
   },
   card: {
-    backgroundColor: Colors.white,
-    borderRadius: 22,
-    padding: 16,
-    marginBottom: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    borderWidth: 1.2,
-    borderColor: '#E8B680',
+  },
+  cardDivider: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#EAD3BE',
   },
   iconBox: {
-    width: 42,
-    height: 42,
-    borderRadius: 16,
-    backgroundColor: '#FFF0DF',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#FBF1E7',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -2079,13 +2077,14 @@ const styles = StyleSheet.create({
     paddingRight: 8,
   },
   itemTitle: {
-    color: '#4C2A18',
-    fontWeight: '700',
-    fontSize: 16,
+    color: '#3E2516',
+    fontWeight: '600',
+    fontSize: 15,
   },
   meta: {
-    color: '#8A623F',
-    marginTop: 6,
+    color: '#9A7A5E',
+    fontSize: 13,
+    marginTop: 3,
   },
   tagRow: {
     flexDirection: 'row',
