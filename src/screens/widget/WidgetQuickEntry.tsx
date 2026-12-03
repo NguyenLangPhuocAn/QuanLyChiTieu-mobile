@@ -32,6 +32,7 @@ import {
 import { offlineCategoryQueue } from '../../services/offlineCategoryQueue';
 import { offlineWalletQueue } from '../../services/offlineWalletQueue';
 import { widgetScope } from '../../services/widgetSnapshot';
+import { widgetWalletPreference } from '../../services/widgetWalletPreference';
 import { widgetLink } from '../../services/widgetLinking';
 import { createClientRequestId } from '../../services/offlineTransactionQueue';
 import { transactionsService } from '../../services/transactions';
@@ -187,6 +188,9 @@ function Panel({ entryUrl }: Props) {
           await offlineCategoryQueue.list(user.id),
         ),
       };
+      const rememberedWallet = await widgetWalletPreference
+        .read(scope, visible.wallets)
+        .catch(() => null);
       if (!active) return;
       const params = new URLSearchParams(link.slice(link.indexOf('?') + 1));
       const nextType =
@@ -198,6 +202,13 @@ function Panel({ entryUrl }: Props) {
       const nextId = Number(params.get('widgetCategoryId'));
       const source = `${widgetScope(scope)}|${entryUrl}`;
       if (initializedFor.current !== source) {
+        setWallet(
+          nextType === 'LOAN_DEBT' &&
+            visible.wallets.find(w => w.id === rememberedWallet)
+              ?.wallet_type === 'SAVINGS'
+            ? null
+            : rememberedWallet,
+        );
         setType(nextType);
         setCategory(
           visible.categories.some(
@@ -565,6 +576,12 @@ function Panel({ entryUrl }: Props) {
         latest.current.userId === owner &&
         latest.current.server === server
       ) {
+        // Saving the preference must not turn an accepted transaction into an error.
+        if (walletId)
+          await widgetWalletPreference
+            .remember({ userId: owner, server }, walletId)
+            .catch(() => undefined);
+        if (!isCurrent()) return;
         completed.current = result;
         setCompletedResult(result);
         await homeWidget.closeQuickEntry(result);

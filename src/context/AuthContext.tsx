@@ -23,6 +23,7 @@ import { GOOGLE_WEB_CLIENT_ID } from '../config/google';
 import { bankNotificationReader } from '../native/bankNotificationReader';
 import { billReminderSession } from '../services/billReminderSession';
 import { loanReminderSession } from '../services/loanReminderSession';
+import { widgetWalletPreference } from '../services/widgetWalletPreference';
 import { createSharedProvider } from './sharedProvider';
 
 type AuthContextValue = {
@@ -101,6 +102,15 @@ const AuthController = ({
   const mountedRef = useRef(true);
   const storageQueueRef = useRef(Promise.resolve());
 
+  const preferenceServer = getApiStorageBaseUrl();
+  // Establish the owner before publish(value) lets widget child effects read it.
+  useLayoutEffect(() => {
+    if (isRestoringSession) return;
+    widgetWalletPreference
+      .activate(user?.id ? { userId: user.id, server: preferenceServer } : null)
+      .catch(() => undefined);
+  }, [user?.id, preferenceServer, isRestoringSession]);
+
   const persistSession = (value: string | null) => {
     storageQueueRef.current = storageQueueRef.current
       .catch(() => undefined)
@@ -153,6 +163,7 @@ const AuthController = ({
   };
 
   const clearSession = () => {
+    widgetWalletPreference.activate(null).catch(() => undefined);
     billReminderSession.set(null).catch(() => undefined);
     loanReminderSession.set(null).catch(() => undefined);
     sessionVersionRef.current += 1;

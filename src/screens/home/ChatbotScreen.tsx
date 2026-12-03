@@ -658,6 +658,14 @@ const ChatbotScreen = ({
             )
           }
           renderItem={({ item: message, index }) => {
+            const month = message.category_spending?.[0]?.month;
+            const sameMonth =
+              month &&
+              /^\d{4}-(0[1-9]|1[0-2])$/.test(month) &&
+              message.category_spending?.every(item => item.month === month);
+            const categoryPeriod = sameMonth
+              ? `tháng ${Number(month.slice(5))}/${month.slice(0, 4)}`
+              : `${message.context_window_days ?? 120} ngày`;
             const dayKey = chatDateKey(message.created_at);
             const previousDayKey = index
               ? chatDateKey(messages[index - 1]?.created_at)
@@ -713,8 +721,7 @@ const ChatbotScreen = ({
                 message.category_spending?.length ? (
                   <View style={styles.categorySpendingCard}>
                     <Text style={styles.categorySpendingTitle}>
-                      Chi theo danh mục · {message.context_window_days ?? 120}{' '}
-                      ngày
+                      Chi theo danh mục · {categoryPeriod}
                     </Text>
                     {message.category_spending.map(item => (
                       <View

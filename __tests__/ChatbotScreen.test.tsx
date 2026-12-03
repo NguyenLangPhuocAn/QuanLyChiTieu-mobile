@@ -1,13 +1,30 @@
 import React from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, Text } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import ChatbotScreen from '../src/screens/home/ChatbotScreen';
 import { chatbotService } from '../src/services/chatbot';
 import { RNSpeechRecognitionModule as speech } from 'rn-speech-recognition';
 import type {
   ChatbotConversation,
+  ChatMessage,
   ChatbotHistoryResponse,
 } from '../src/types/chatbot';
+
+// Keep real screen/voice behavior, but avoid rendering dozens of SVG paths per update.
+jest.mock('lucide-react-native', () => ({
+  Camera: 'Camera',
+  ChevronDown: 'ChevronDown',
+  ChevronRight: 'ChevronRight',
+  History: 'History',
+  MessageCircleMore: 'MessageCircleMore',
+  Mic: 'Mic',
+  Square: 'Square',
+  PiggyBank: 'PiggyBank',
+  Plus: 'Plus',
+  Send: 'Send',
+  X: 'X',
+  Tag: 'Tag',
+}));
 
 jest.mock('@react-navigation/native', () => {
   const navigation = {
@@ -310,3 +327,41 @@ it('keeps the last selected conversation when the previous request finishes late
     history(3).messages,
   );
 });
+
+it.each([
+  ['2026-12', 'Chi theo danh mục · tháng 12/2026'],
+  [undefined, 'Chi theo danh mục · 120 ngày'],
+  ['2026-13', 'Chi theo danh mục · 120 ngày'],
+])(
+  'labels category rows with their actual month, preserving legacy history (%s)',
+  async (month, expected) => {
+    await mount();
+    const message: ChatMessage = {
+      role: 'assistant',
+      content: 'Tổng chi',
+      context_window_days: 120,
+      category_spending: [
+        {
+          category_id: null,
+          category: 'Chưa phân loại',
+          currency: 'VND',
+          amount: 10000,
+          month,
+        },
+      ],
+    };
+    const row = renderer.root
+      .findByType(FlatList)
+      .props.renderItem({ item: message, index: 0 });
+    let rendered!: TestRenderer.ReactTestRenderer;
+    await act(async () => {
+      rendered = TestRenderer.create(row);
+    });
+    const labels = rendered.root
+      .findAllByType(Text)
+      .map(node => [node.props.children].flat().join(''));
+    expect(labels).toContain(expected);
+    expect(labels).toContain('Chưa phân loại');
+    await act(async () => rendered.unmount());
+  },
+);

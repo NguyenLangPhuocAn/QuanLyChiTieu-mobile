@@ -15,7 +15,8 @@ export type ChatAction =
   | { type: 'CREATE_TRANSACTION'; draft: ChatTransactionDraft };
 
 export type ChatbotCategorySpending = {
-  category_id: number;
+  month?: string;
+  category_id: number | null;
   category: string;
   icon?: string | null;
   currency: string;
