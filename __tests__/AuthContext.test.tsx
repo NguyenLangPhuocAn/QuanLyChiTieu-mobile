@@ -2,6 +2,7 @@ import React from 'react';
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AuthProvider, useAuth } from '../src/context/AuthContext';
+import { widgetWalletPreference } from '../src/services/widgetWalletPreference';
 import { authService } from '../src/services/auth';
 import * as api from '../src/services/api';
 import type { AuthUser } from '../src/types/auth';
@@ -251,4 +252,48 @@ it('sign out removes both credentials and the offline profile', async () => {
   expect(
     await AsyncStorage.getItem('quan_ly_chi_tieu_auth_session'),
   ).toBeNull();
+});
+
+it('clears the last widget wallet when signing out', async () => {
+  await act(async () => current.signIn('one@example.test', 'password'));
+  const scope = { userId: profile.id, server: api.getApiStorageBaseUrl() };
+  await widgetWalletPreference.remember(scope, 7);
+  expect(await widgetWalletPreference.read(scope, [{ id: 7 }] as never)).toBe(
+    7,
+  );
+  await act(async () => current.signOut());
+  await widgetWalletPreference.activate(scope);
+  expect(
+    await widgetWalletPreference.read(scope, [{ id: 7 }] as never),
+  ).toBeNull();
+});
+
+it('activates the widget owner before authenticated child effects can read the preference', async () => {
+  const order: string[] = [];
+  const original = widgetWalletPreference.activate;
+  const activation = jest
+    .spyOn(widgetWalletPreference, 'activate')
+    .mockImplementation(scope => {
+      if (scope) order.push('activate');
+      return original(scope);
+    });
+  const Child = () => {
+    const { user } = useAuth();
+    React.useEffect(() => {
+      if (user) order.push('child');
+    }, [user]);
+    return null;
+  };
+  await act(async () =>
+    renderer.update(
+      <AuthProvider>
+        <Probe />
+        <Child />
+      </AuthProvider>,
+    ),
+  );
+  await act(async () => current.signIn('one@example.test', 'password'));
+  expect(order.indexOf('activate')).toBeGreaterThanOrEqual(0);
+  expect(order.indexOf('activate')).toBeLessThan(order.indexOf('child'));
+  activation.mockRestore();
 });

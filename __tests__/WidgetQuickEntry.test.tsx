@@ -9,6 +9,7 @@ import {
 import { transactionsService } from '../src/services/transactions';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { Alert } from 'react-native';
+import { widgetWalletPreference } from '../src/services/widgetWalletPreference';
 import { saveWidgetEntry } from '../src/services/widgetQuickEntry';
 import { saveWidgetLoanEntry } from '../src/services/widgetLoanEntry';
 import CategoryIcon from '../src/components/CategoryIcon';
@@ -113,7 +114,12 @@ const pickPhoto = async (name = 'Chụp ảnh') => {
   expect(choice).toBeDefined();
   await act(async () => choice?.onPress?.());
 };
-beforeEach(() => {
+beforeEach(async () => {
+  await widgetWalletPreference.activate(null);
+  await widgetWalletPreference.activate({
+    userId: 7,
+    server: 'http://qa.test',
+  });
   jest.clearAllMocks();
   jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
   mockVoice.status = 'idle';
@@ -816,4 +822,25 @@ it('blocks a half-filled receipt item and clears all details on request', async 
   expect(
     jest.mocked(saveWidgetEntry).mock.calls[0][2].receipt_items,
   ).toBeNull();
+});
+
+it('restores the wallet used by the last accepted widget entry when reopening', async () => {
+  jest.mocked(saveWidgetEntry).mockResolvedValue('SAVED');
+  await mount();
+  await fill('Số tiền widget', '25000');
+  await press('Ví QA · VND');
+  await press('Thêm giao dịch');
+  expect(saveWidgetEntry).toHaveBeenCalledTimes(1);
+  await act(async () => renderer.unmount());
+  await mount();
+  expect(control('Ví QA · VND').props.accessibilityState.selected).toBe(true);
+});
+
+it('does not preselect a remembered wallet that is no longer in the visible list', async () => {
+  await widgetWalletPreference.remember(
+    { userId: 7, server: 'http://qa.test' },
+    99,
+  );
+  await mount();
+  expect(control('Ví QA · VND').props.accessibilityState.selected).toBe(false);
 });

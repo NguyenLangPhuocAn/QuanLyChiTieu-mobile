@@ -30,7 +30,6 @@ jobs:
         run: npm ci
 
       - name: ESLint
-        continue-on-error: true
         run: npx eslint . --format json --output-file eslint-report.json
 
       - name: Upload ESLint report
@@ -46,6 +45,25 @@ jobs:
 
       - name: Jest with coverage
         run: npx jest --coverage --ci
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: JVM reminder tests
+        working-directory: android
+        run: ./gradlew :app:testDebugUnitTest -PQA_ISOLATED_APP=true -PreactNativeArchitectures=x86_64 --no-daemon
+
+      - name: Upload JVM results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jvm-test-results
+          path: android/app/build/test-results/testDebugUnitTest/
+          if-no-files-found: warn
 
       - name: Upload coverage
         if: always()
