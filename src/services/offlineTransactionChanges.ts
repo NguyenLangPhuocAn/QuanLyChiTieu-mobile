@@ -20,7 +20,7 @@ export type TransactionSnapshot = {
 };
 export type TransactionChangePayload = {
   wallet_id: number;
-  category_id?: number;
+  category_id?: number | null;
   amount: string;
   type: 'INCOME' | 'EXPENSE';
   note: string;
@@ -135,7 +135,8 @@ const snapshotWithPayload = (
 ): TransactionSnapshot => ({
   ...base,
   walletId: payload.wallet_id,
-  categoryId: payload.category_id ?? base.categoryId,
+  categoryId:
+    payload.category_id !== undefined ? payload.category_id : base.categoryId,
   amount: canonicalAmount(payload.amount),
   type: payload.type,
   note: payload.note.trim(),
@@ -393,10 +394,15 @@ export const offlineTransactionChanges = {
         {
           ...row,
           wallet_id: payload.wallet_id,
-          category_id: payload.category_id ?? row.category_id,
+          category_id:
+            payload.category_id !== undefined
+              ? payload.category_id
+              : row.category_id,
           category:
-            categories.find(item => item.id === payload.category_id) ??
-            row.category,
+            payload.category_id === null
+              ? null
+              : categories.find(item => item.id === payload.category_id) ??
+                row.category,
           amount: payload.amount,
           type: payload.type,
           note: payload.note,

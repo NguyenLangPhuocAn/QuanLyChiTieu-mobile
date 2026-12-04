@@ -440,8 +440,8 @@ const FinancialPlanScreen = ({ navigation, route }: Props) => {
                       </Text>
                       <Text style={styles.criteriaText}>
                         1. Có chi tiêu thường trong{' '}
-                        {overview?.methodology.history_months ?? 4} tháng đã hoàn
-                        tất; tháng không phát sinh vẫn tính là 0.
+                        {overview?.methodology.history_months ?? 4} tháng đã
+                        hoàn tất; tháng không phát sinh vẫn tính là 0.
                       </Text>
                       <Text style={styles.criteriaText}>
                         2. Thuộc nhóm có thể điều chỉnh như ăn uống, mua sắm,
@@ -459,7 +459,10 @@ const FinancialPlanScreen = ({ navigation, route }: Props) => {
                   ) : null}
                   {actions.length ? (
                     actions.map((action, actionIndex) => (
-                      <View key={action.category_id} style={styles.actionCard}>
+                      <View
+                        key={action.category_id ?? 'uncategorized'}
+                        style={styles.actionCard}
+                      >
                         <View style={styles.actionCardHeader}>
                           <View style={styles.actionRank}>
                             <Text style={styles.actionRankText}>
@@ -574,12 +577,14 @@ const FinancialPlanScreen = ({ navigation, route }: Props) => {
                             <Text style={styles.stepText}>{step}</Text>
                           </View>
                         ))}
-                        {action.monthly_target > 0 ? (
+                        {action.monthly_target > 0 &&
+                        action.category_id !== null ? (
                           <TouchableOpacity
                             accessibilityRole="button"
                             accessibilityLabel={`Lập ngân sách cho ${action.category}`}
                             style={styles.budgetActionButton}
-                            onPress={() =>
+                            onPress={() => {
+                              if (action.category_id === null) return;
                               navigation.navigate('Budgets', {
                                 draft: {
                                   categoryId: action.category_id,
@@ -587,8 +592,8 @@ const FinancialPlanScreen = ({ navigation, route }: Props) => {
                                   currency: plan.currency,
                                   monthlyLimit: action.monthly_target,
                                 },
-                              })
-                            }
+                              });
+                            }}
                           >
                             <Text style={styles.budgetActionText}>
                               Lập ngân sách với mức này

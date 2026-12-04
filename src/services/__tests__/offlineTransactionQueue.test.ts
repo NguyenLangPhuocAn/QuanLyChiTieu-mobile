@@ -582,4 +582,40 @@ describe('offlineTransactionQueue', () => {
       JSON.parse(storage.get('quan_ly_chi_tieu_offline_transactions_v1_7')!),
     ).toHaveLength(1);
   });
+  it.each(['selected', 'all'])(
+    'R2-16 preserves every draft and image when %s discard includes a confirmed transaction',
+    async mode => {
+      const draft = await offlineTransactionQueue.enqueue(
+        7,
+        { wallet_id: 2, amount: '25000', type: 'EXPENSE', note: 'Cà phê sáng' },
+        receiptFile,
+      );
+      createTransaction.mockResolvedValue({ id: 91 });
+      uploadReceipt.mockRejectedValue(Error('Chưa gửi được ảnh'));
+      await offlineTransactionQueue.sync('session', 7, () => true);
+      await offlineTransactionQueue.enqueue(7, {
+        wallet_id: 2,
+        amount: '15000',
+        type: 'EXPENSE',
+        note: 'Sữa đậu nành',
+      });
+      const rows = await offlineTransactionQueue.list(7);
+      const expected = rows.map(row => ({
+        id: row.id,
+        updatedAt: row.updatedAt,
+      }));
+      const attempt =
+        mode === 'all'
+          ? offlineTransactionQueue.discardLocal(7, expected)
+          : offlineTransactionQueue.discardLocalExcept(7, expected, []);
+      await expect(attempt).rejects.toThrow();
+      expect(await offlineTransactionQueue.list(7)).toHaveLength(2);
+      expect(
+        (await offlineTransactionQueue.list(7)).find(
+          row => row.id === draft.id,
+        ),
+      ).toMatchObject({ confirmedTransactionId: 91, receipt: storedReceipt });
+      expect(receiptStore.remove).not.toHaveBeenCalled();
+    },
+  );
 });

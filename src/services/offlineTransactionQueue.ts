@@ -399,6 +399,12 @@ export const offlineTransactionQueue = {
         JSON.stringify([...expected].sort((a, b) => a.id.localeCompare(b.id)))
       )
         throw Error('Dữ liệu trên máy đã thay đổi. Hãy xem lại trước khi bỏ.');
+      if (
+        drafts.some(
+          item => item.server === server && mayHaveReachedServer(item),
+        )
+      )
+        throw Error('Hãy kết nối và kiểm tra giao dịch trước khi bỏ thay đổi.');
       await save(
         userId,
         drafts.filter(item => item.server !== server),
@@ -437,6 +443,8 @@ export const offlineTransactionQueue = {
       const removed = drafts.filter(
         item => item.server === server && !keepIds.has(item.id),
       );
+      if (removed.some(mayHaveReachedServer))
+        throw Error('Hãy kết nối và kiểm tra giao dịch trước khi bỏ thay đổi.');
       await save(
         userId,
         drafts.filter(item => item.server !== server || keepIds.has(item.id)),

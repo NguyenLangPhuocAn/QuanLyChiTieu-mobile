@@ -22,7 +22,7 @@ export type FinancialPlanOverview = {
   cashflow_plans: Array<{
     currency: string;
     spending_actions?: Array<{
-      category_id: number;
+      category_id: number | null;
       category: string;
       monthly_baseline: number;
       monthly_target: number;
