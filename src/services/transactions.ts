@@ -110,7 +110,7 @@ export const transactionsService = {
     id: number,
     payload: {
       wallet_id?: number;
-      category_id?: number;
+      category_id?: number | null;
       amount?: string;
       type?: ApiTransactionType;
       note?: string;

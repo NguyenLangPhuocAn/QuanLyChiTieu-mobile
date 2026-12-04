@@ -404,3 +404,43 @@ it('shows a retry state and recovers after a loading failure', async () => {
     renderer!.root.findByProps({ children: 'Mục tiêu tiết kiệm' }),
   ).toBeTruthy();
 });
+
+it('R2-04 shows uncategorized spending without offering a category budget with a null ID', async () => {
+  mockedService.getOverview.mockResolvedValue({
+    ...overview,
+    cashflow_plans: [
+      {
+        ...overview.cashflow_plans[0],
+        spending_actions: [
+          {
+            category_id: null,
+            category: 'Chưa phân loại',
+            monthly_baseline: 100000,
+            monthly_target: 90000,
+            monthly_reduction: 10000,
+            reduction_percent: 10,
+            steps: ['Phân loại khoản chi.'],
+          },
+        ],
+      },
+    ],
+  });
+  let renderer!: ReactTestRenderer.ReactTestRenderer;
+  await ReactTestRenderer.act(async () => {
+    renderer = ReactTestRenderer.create(
+      <FinancialPlanScreen
+        navigation={navigation as never}
+        route={{} as never}
+      />,
+    );
+  });
+  expect(
+    renderer.root.findAllByProps({
+      accessibilityLabel: 'Lập ngân sách cho Chưa phân loại',
+    }),
+  ).toHaveLength(0);
+  expect(
+    renderer.root.findAllByProps({ children: 'Chưa phân loại' }).length,
+  ).toBeGreaterThan(0);
+  await ReactTestRenderer.act(async () => renderer.unmount());
+});

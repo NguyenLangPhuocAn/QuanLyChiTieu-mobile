@@ -237,6 +237,8 @@ export const offlineLoanCreateQueue = {
       if (JSON.stringify(previewOf(state)) !== JSON.stringify(expected))
         throw Error('Khoản Vay/Nợ chờ đã thay đổi. Hãy xem lại trước khi gửi.');
       let synced = 0;
+      const confirmedBalances = new Map<number, number>();
+      const cents = (value: string | number) => Math.round(Number(value) * 100);
       for (const item of [...state.items]) {
         if (!current()) break;
         if (item.status === 'NEEDS_REVIEW') continue;
@@ -254,24 +256,54 @@ export const offlineLoanCreateQueue = {
               409,
             );
           const shown = reviewed[item.wallet.id];
+          const beforeBalance = cents(wallet.balance);
+          const expectedBalance =
+            confirmedBalances.get(item.wallet.id) ??
+            (shown ? cents(shown.balance) : NaN);
           if (
             !shown ||
             shown.currency !== wallet.currency ||
-            Number(shown.balance) !== Number(wallet.balance)
+            !Number.isSafeInteger(beforeBalance) ||
+            expectedBalance !== beforeBalance
           )
             throw new ApiError(
               'Số dư ví đã đổi sau khi xem trước. Hãy kiểm tra lại trước khi gửi.',
               409,
             );
           if (!current()) break;
+          const previousAttempts = item.attempts;
           item.attempts++;
           await write(userId, state);
           // The backend resolves repeat requests using this persisted key, even after a lost reply.
           await loanDebtsService.createQuickEntry(token, item.payload);
+          if (!current()) break;
+          const after = (await walletsService.getAll(token)).find(
+            row => row.id === item.wallet.id,
+          );
+          if (!current()) break;
+          const afterBalance = after ? cents(after.balance) : NaN;
+          const change =
+            cents(item.payload.principal_amount) *
+            (item.payload.type === 'LENT' ? -1 : 1);
+          if (
+            !after ||
+            after.currency !== wallet.currency ||
+            after.wallet_type === 'SAVINGS' ||
+            !Number.isSafeInteger(afterBalance) ||
+            !Number.isSafeInteger(change) ||
+            (afterBalance !== beforeBalance + change &&
+              !(previousAttempts > 0 && afterBalance === beforeBalance))
+          )
+            throw new ApiError(
+              'Ví đã thay đổi khi gửi khoản vay/nợ. Hãy kiểm tra trước khi tiếp tục.',
+              409,
+            );
+          confirmedBalances.set(item.wallet.id, afterBalance);
           state.items.splice(state.items.indexOf(item), 1);
           synced++;
           await write(userId, state);
         } catch (error) {
+          if (!current()) break;
           if (
             error instanceof ApiError &&
             error.status >= 400 &&

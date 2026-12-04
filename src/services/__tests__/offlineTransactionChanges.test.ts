@@ -182,3 +182,29 @@ it('treats an already deleted server row as a completed local deletion', async (
   expect(transactionsService.remove).not.toHaveBeenCalled();
   expect(await changes.list(7)).toEqual([]);
 });
+
+it('R2-02 clears the local category and recognizes the matching uncategorized server result', async () => {
+  const cleared = { ...payload, category_id: null };
+  await changes.upsert(
+    7,
+    {
+      ...base,
+      category: { id: 2, name: 'Ăn uống' } as ApiTransaction['category'],
+    },
+    'UPDATE',
+    cleared,
+  );
+  const [item] = await changes.list(7);
+  expect(changes.apply([base], [item])[0]).toMatchObject({
+    category_id: null,
+    category: null,
+  });
+  jest
+    .mocked(transactionsService.getLinkedPayments)
+    .mockResolvedValue(
+      response({ ...base, ...cleared, category_id: null } as ApiTransaction),
+    );
+  expect(
+    await changes.sync('token', 7, await changes.preview(7), () => true),
+  ).toMatchObject({ synced: 1, pending: 0, needsReview: 0 });
+});
