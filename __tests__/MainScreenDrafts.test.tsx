@@ -966,6 +966,94 @@ it('submits once when Save is pressed twice before the response', async () => {
   });
 });
 
+const internetBill = async () => {
+  mockUser = { id: 7, currency_default: 'VND' };
+  await act(async () => tree.update(<MainScreen />));
+  const scope = { userId: 7, server: getApiBaseUrl() };
+  const date = '2026-11-05';
+  const label = 'Tiền điện gia đình';
+  const find = async () =>
+    billOccurrences(
+      await recurringBillsService.load(scope),
+      date,
+      date,
+      date,
+    ).find(item => item.bill.label === label);
+  if (!(await find()))
+    await recurringBillsService.save(scope, {
+      label,
+      anchorDate: date,
+      cycle: 'MONTHLY',
+      kind: 'FIXED',
+      minAmount: 300000,
+      maxAmount: 300000,
+      currency: 'VND',
+      categoryId: 4,
+      note: '',
+    });
+  return (await find())!;
+};
+const unsavedAlerts = () =>
+  jest
+    .mocked(Alert.alert)
+    .mock.calls.filter(call => call[0] === 'Đang có giao dịch chưa lưu');
+
+it('opens a bill payment over an empty transaction form without warning', async () => {
+  const occurrence = await internetBill();
+  await act(async () =>
+    tree.root
+      .findByProps({ accessibilityLabel: 'Thêm giao dịch' })
+      .props.onPress(),
+  );
+  expect(draftVisible()).toBe(true);
+  await act(async () =>
+    tree.update(
+      <MainScreen route={{ params: { billPayment: occurrence } } as any} />,
+    ),
+  );
+  expect(unsavedAlerts()).toHaveLength(0);
+  expect(amount()).toBe('300.000');
+});
+
+it('does not warn when the same bill payment request is seen again', async () => {
+  const occurrence = await internetBill();
+  await act(async () =>
+    tree.update(
+      <MainScreen route={{ params: { billPayment: occurrence } } as any} />,
+    ),
+  );
+  expect(amount()).toBe('300.000');
+  await act(async () =>
+    tree.update(
+      <MainScreen
+        route={{ params: { billPayment: { ...occurrence } } } as any}
+      />,
+    ),
+  );
+  expect(unsavedAlerts()).toHaveLength(0);
+  expect(draftVisible()).toBe(true);
+  expect(amount()).toBe('300.000');
+});
+
+it('still protects a transaction the user has started typing', async () => {
+  const occurrence = await internetBill();
+  await act(async () =>
+    tree.root
+      .findByProps({ accessibilityLabel: 'Thêm giao dịch' })
+      .props.onPress(),
+  );
+  await act(async () =>
+    tree.root.findByProps({ placeholder: '0' }).props.onChangeText('45000'),
+  );
+  await act(async () =>
+    tree.update(
+      <MainScreen route={{ params: { billPayment: occurrence } } as any} />,
+    ),
+  );
+  expect(unsavedAlerts()).toHaveLength(1);
+  expect(amount()).toBe('45.000');
+});
+
 it('opens a scheduled bill in the ordinary expense form and writes only after review', async () => {
   mockUser = { id: 7, currency_default: 'VND' };
   await act(async () => tree.update(<MainScreen />));

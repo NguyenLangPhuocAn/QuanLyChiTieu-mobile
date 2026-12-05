@@ -1470,11 +1470,27 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
       return;
     navigation.setParams({ billPayment: undefined });
     if (isModalVisible) {
-      Alert.alert(
-        'Đang có giao dịch chưa lưu',
-        'Hãy lưu hoặc đóng form hiện tại trước khi trả hóa đơn.',
+      // A data refresh can re-run this effect while the same bill is already open.
+      if (
+        billPayment?.bill.id === occurrence.bill.id &&
+        billPayment.dueDate === occurrence.dueDate
+      )
+        return;
+      const hasUnsavedInput = Boolean(
+        transactionAmount.trim() ||
+          transactionNote.trim() ||
+          transactionTags.trim() ||
+          receiptFile ||
+          receiptItems.length ||
+          loanDebtPersonName.trim(),
       );
-      return;
+      if (hasUnsavedInput) {
+        Alert.alert(
+          'Đang có giao dịch chưa lưu',
+          'Hãy lưu hoặc đóng form hiện tại trước khi trả hóa đơn.',
+        );
+        return;
+      }
     }
     resetTransactionForm();
     setBillPayment(occurrence);
@@ -2099,9 +2115,7 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
           resetTransactionForm();
           Alert.alert(
             'Đã lưu giao dịch',
-            receiptFile
-              ? 'Sẽ đồng bộ khi có mạng.'
-              : 'Sẽ đồng bộ khi có mạng.',
+            receiptFile ? 'Sẽ đồng bộ khi có mạng.' : 'Sẽ đồng bộ khi có mạng.',
           );
           return;
         }
