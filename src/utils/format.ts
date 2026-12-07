@@ -17,15 +17,28 @@ export const formatCompactCurrency = (value: number, currency = 'VND') => {
   return currency === 'VND' ? compactValue : `${compactValue} ${currency}`;
 };
 
-const parseDateValue = (value: string) => {
+const UTC_MIDNIGHT_SUFFIX = /T00:00:00(\.0+)?(Z|[+-]00:?00)$/;
+
+// Ngày thuần (YYYY-MM-DD) hoặc mốc 00:00 UTC giữ nguyên ngày lịch.
+// Mốc có giờ khác (ví dụ đầu ngày giờ Việt Nam = 17:00 UTC hôm trước)
+// được đổi sang giờ máy để không hiển thị lùi một ngày.
+export const parseDateValue = (value: string) => {
   const dateOnly = value.slice(0, 10);
   const [year, month, day] = dateOnly.split('-').map(Number);
+  const hasTime = value.length > 10;
 
-  if (year && month && day) {
+  const keepCalendarDay = !hasTime || UTC_MIDNIGHT_SUFFIX.test(value);
+
+  if (year && month && day && keepCalendarDay) {
     return new Date(year, month - 1, day);
   }
 
-  return new Date(value);
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) {
+    return parsed;
+  }
+
+  return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
 };
 
 export const formatShortDate = (value: string) => {
