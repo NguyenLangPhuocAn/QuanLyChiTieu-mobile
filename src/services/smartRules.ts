@@ -39,6 +39,19 @@ const normalizeRules = (value: unknown): SmartRule[] => {
   return [...uniqueRules.values()];
 };
 
+/**
+ * Quy tắc chỉ tự chọn danh mục khi người dùng chưa tự chọn tay,
+ * hoặc đã sửa ghi chú sau lần chọn tay đó.
+ * `manualCategoryNote` là ghi chú tại thời điểm người dùng mở bộ chọn danh mục.
+ */
+export const shouldApplySmartRule = (
+  note: string,
+  manualCategoryNote: string | null,
+) =>
+  manualCategoryNote === null ||
+  normalizeSmartRuleKeyword(note) !==
+    normalizeSmartRuleKeyword(manualCategoryNote);
+
 export const findMatchingSmartRule = (note: string, rules: SmartRule[]) => {
   const normalizedNote = normalizeSmartRuleKeyword(note);
   if (!normalizedNote) return null;

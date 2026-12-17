@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
+  shouldApplySmartRule,
   findMatchingSmartRule,
   smartRulesService,
 } from '../src/services/smartRules';
@@ -91,4 +92,23 @@ it('keeps an intentionally empty rule list after reopening the local store', asy
   expect(await smartRulesService.hasSavedRules(7)).toBe(true);
   expect(await smartRulesService.getRules(7)).toEqual([]);
   expect(await smartRulesService.hasSavedRules(8)).toBe(false);
+});
+
+describe('shouldApplySmartRule', () => {
+  it('applies the rule while the user has not picked a category by hand', () => {
+    expect(shouldApplySmartRule('grab đi highland', null)).toBe(true);
+  });
+
+  it('keeps the hand-picked category when the form reopens with the same note', () => {
+    expect(
+      shouldApplySmartRule('grab đi highland', 'grab đi highland'),
+    ).toBe(false);
+    expect(
+      shouldApplySmartRule('  GRAB  đi Highland ', 'grab đi highland'),
+    ).toBe(false);
+  });
+
+  it('applies the rule again after the user edits the note', () => {
+    expect(shouldApplySmartRule('grab về nhà', 'grab đi highland')).toBe(true);
+  });
 });

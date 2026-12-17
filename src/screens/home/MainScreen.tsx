@@ -90,6 +90,7 @@ import { savingsService } from '../../services/savings';
 import { notificationsService } from '../../services/notifications';
 import {
   findMatchingSmartRule,
+  shouldApplySmartRule,
   smartRulesService,
 } from '../../services/smartRules';
 import { bankNotificationReader } from '../../native/bankNotificationReader';
@@ -385,6 +386,8 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
   const [selectedWalletId, setSelectedWalletId] = useState<number | null>(null);
   const [notificationUnreadCount, setNotificationUnreadCount] = useState(0);
   const shouldReopenTransactionForm = useRef(false);
+  // Ghi chú lúc người dùng tự mở bộ chọn danh mục; null khi chưa chọn tay.
+  const manualCategoryNote = useRef<string | null>(null);
   const dashboardFetchInFlight = useRef<Promise<void> | null>(null);
   const dashboardFetchUserId = useRef<number | undefined>(undefined);
   const dashboardDataVisible = useRef(false);
@@ -686,6 +689,11 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
       billPayment
     )
       return;
+    if (manualCategoryNote.current !== null) {
+      if (!shouldApplySmartRule(transactionNote, manualCategoryNote.current))
+        return;
+      manualCategoryNote.current = null;
+    }
     const rule = findMatchingSmartRule(transactionNote, smartRules);
     if (!rule) return;
 
@@ -905,6 +913,7 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
   };
 
   const resetTransactionForm = () => {
+    manualCategoryNote.current = null;
     transactionRequestId.current = createClientRequestId();
     firstLoanAttempt.current = null;
     loanReviewOpen.current = false;
@@ -951,6 +960,7 @@ const MainScreen = ({ route }: Partial<MainScreenProps>) => {
   };
 
   const openCategoryPicker = () => {
+    manualCategoryNote.current = transactionNote;
     shouldReopenTransactionForm.current = true;
     setIsModalVisible(false);
     navigation.navigate('Categories', { selectMode: true });
